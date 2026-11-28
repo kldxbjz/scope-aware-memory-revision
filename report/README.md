@@ -21,6 +21,8 @@ The main text fits within nine pages. Experiment tables and figures use the save
 
 ## Build
 
+For an Overleaf upload, place `main.tex`, `custom.bib`, `acl.sty`, and `acl_natbib.bst` at the project root, with the `figures/` folder alongside them. Select `main.tex` as the main document and XeLaTeX as the compiler.
+
 With pdfLaTeX, from this directory:
 
 ```sh
