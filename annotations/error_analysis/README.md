@@ -11,4 +11,6 @@ The 2026-11-28 follow-up snapshot is available in:
 - [Evidence, confidence, and auxiliary flags](attribution_evidence_AI_Codex.json)
 - [Machine-readable counts](../../results/error_attribution_2026-11-28.json)
 
-The snapshot does not change the original evaluation scores, reference answers, training labels, or the separate 60-event category audit. The originally planned two-human attribution and its agreement statistics have not been completed. Do not populate the report's human-agreement placeholders from these files.
+Raina reported on 2026-11-28 that she reviewed all 80 proposed categories and explanations individually and found no errors requiring correction. The original assignments are retained. This is AI-assisted error analysis with item-by-item human review; it is not two independent human annotations. The initial confidence fields remain unchanged and describe the initial assessment.
+
+The snapshot does not change the original evaluation scores, reference answers, training labels, or the separate 60-event category audit. No inter-annotator agreement statistic is available for this error analysis. Do not populate the report's human-agreement placeholders from these files.
