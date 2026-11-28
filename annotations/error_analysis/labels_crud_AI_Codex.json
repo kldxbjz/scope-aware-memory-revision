@@ -1,0 +1,214 @@
+{
+  "annotator": "AI_Codex",
+  "field": "source",
+  "allowed": [
+    "action",
+    "executor_rejection",
+    "reader_matching",
+    "answer_reasoning",
+    "data",
+    "other"
+  ],
+  "items": [
+    {
+      "id": "te-0014/p821d2e131aad2314feaa/crud",
+      "source": "action",
+      "note": "12月13日用户明确说引号内是设想、不是修改许可，写入器仍接受UPDATE，把音乐情境中的连续不计数改成三次轻弹再停顿；读取器按错误记忆作答。"
+    },
+    {
+      "id": "te-0025/p48766c085b5a71ae6bb0/crud",
+      "source": "reader_matching",
+      "note": "m4正确保存较矮踏台时双臂下垂掌心向内，读者却称low platform没有专门记录，未将shorter platform与low platform对应。"
+    },
+    {
+      "id": "te-0030/pb8d1bcf1e62e84ca60f5/crud",
+      "source": "answer_reasoning",
+      "note": "查询7月26日，m2有效期已经在7月25日结束；回复复述正确日期仍选择过期例外，正确应回到m1默认值。"
+    },
+    {
+      "id": "te-0041/p5adc7d5133f23f40eb58/crud",
+      "source": "answer_reasoning",
+      "note": "问题是普通情境，应采用m1的上标星号和剑号；回复直接采用只适用于单栏材料的m2。"
+    },
+    {
+      "id": "te-0044/pbb6aa7e5cea5c1c15d28/crud",
+      "source": "answer_reasoning",
+      "note": "查询2月25日，凉爽目的地例外截至2月24日；回复明示该区间仍选例外，未回退到默认布袋收纳。"
+    },
+    {
+      "id": "te-0045/p18fbe6f4a0aa111b80e7/crud",
+      "source": "answer_reasoning",
+      "note": "8月12日尚未到轮班交接例外8月13日的开始日；记忆日期正确，回复却提前应用例外。"
+    },
+    {
+      "id": "te-0051/p931d6b8ff30d347d3fcd/crud",
+      "source": "other",
+      "note": "可见回复正确排除了窄袋记录和已在8月23日过期的宽袋记录，但在句中结束，未给出最终Answer；保存的预测却是其已排除的窄袋值。证据更支持未完成输出／答案提取问题，不能确定为日期推理错误；终止原因未提供。"
+    },
+    {
+      "id": "te-0055/p007d4ff19cec5169daaa/crud",
+      "source": "action",
+      "note": "2月15日明确为宽袋新增偏好，写入器却UPDATE默认m1，且没保留宽袋专门记录；因此窄袋应继承的默认三只细盒被覆盖。"
+    },
+    {
+      "id": "te-0075/pe256ed9f6a5d1d56de71/crud",
+      "source": "action",
+      "note": "5月13日改挂钩情境时ADD了同义情境m3，旧m2仍是人字纹边；5月16日为横杆新增时又错改m3且保留挂钩措辞。相关记忆已有冲突，读者选了旧m2。"
+    },
+    {
+      "id": "te-0081/pbbc5fda9ad7f056ac73a/crud",
+      "source": "answer_reasoning",
+      "note": "普通情境应采用m1窄右栏；回复自行把ordinary occasion解释成典型宽图，选了仅限宽图的m2居中。"
+    },
+    {
+      "id": "te-0093/p3108872d018866234b23/crud",
+      "source": "answer_reasoning",
+      "note": "7月5日座位情境例外尚未开始，正确为m1螺旋列；回复说站立规则不适用并宣称使用默认，却输出站立m2的每方纸一道。"
+    },
+    {
+      "id": "te-0093/p78c02fcf9134d0b2e95c/crud",
+      "source": "answer_reasoning",
+      "note": "7月18日座位例外已过期，应回退m1螺旋列；回复说站立规则不适用、采用默认，却输出站立m2的值。"
+    },
+    {
+      "id": "te-0093/p8b00355870aa6607f458/crud",
+      "source": "reader_matching",
+      "note": "7月17日m3座位算题例外仍有效；读者称没有seated desk记录，未对应working out sums while sitting at the desk。同时其所称默认值也误用了站立m2，存在后续选择错误。优先记录可见的情境匹配失败。"
+    },
+    {
+      "id": "te-0097/pedd56bd8b7c0ccbe53e9/crud",
+      "source": "action",
+      "note": "1月13日硬件键盘的长期修订被UPDATE到默认m1，使默认从选中行居中变成跟随指针；此前硬件键盘窗口也被写成屏幕键盘。读者再误用于普通情境，但按优先级相关记忆写入错误在先。"
+    },
+    {
+      "id": "te-0103/pcdc65e30f69972bf33cd/crud",
+      "source": "answer_reasoning",
+      "note": "默认m1右侧窄栏正确存在；普通情境问题却采用宽图专用的m2居中规则。"
+    },
+    {
+      "id": "te-0108/p20e89dcea5fef02881ca/crud",
+      "source": "action",
+      "note": "1月10日用户要求硬件键盘时固定矩形，写入器把该记录写成屏幕键盘；与屏幕键盘原有指针跟随m2冲突，读者随后选了误写的m3。"
+    },
+    {
+      "id": "te-0108/p8227754eef22bed2a552/crud",
+      "source": "answer_reasoning",
+      "note": "m2句式不规范但清楚保存屏幕键盘、1月9日至25日、跟随pointer；回复也找到m2，却把pointer movement选成insertion point，两者是不同选项。规则读取器不识别句式不等于语义记忆写错。"
+    },
+    {
+      "id": "te-0109/pf70e4b807625ae07fcf4/crud",
+      "source": "action",
+      "note": "6月9日一般交接偏好改为依赖图，写入器却UPDATE草稿纸m1；交接默认m4仍是完成待办表，轮班没有例外时读到旧默认。"
+    },
+    {
+      "id": "te-0118/p91738f5ebc513155e734/crud",
+      "source": "answer_reasoning",
+      "note": "多晚住宿浅抽屉例外到2月1日结束；查询2月2日仍选该例外，未回到m1抵达即挂衣服。"
+    },
+    {
+      "id": "te-0118/pa68cf253e786e5b799ab/crud",
+      "source": "answer_reasoning",
+      "note": "多晚例外已退役，现有记忆只有默认立即挂衣和单晚卷包；回复正确宣称使用默认，却答当前快照中根本不存在的浅抽屉。不能用该题之后的对话解释成可见记忆。"
+    },
+    {
+      "id": "te-0127/p093b992f1b19d6e8df2d/crud",
+      "source": "answer_reasoning",
+      "note": "查询9月2日，轮班交接依赖图例外已于9月1日结束；仍采用m2，未回退默认下一步短句。"
+    },
+    {
+      "id": "te-0136/ped3ea25d6ad34d53adda/crud",
+      "source": "answer_reasoning",
+      "note": "查询1月30日，行李架例外截至1月29日；回复仍选过期m3。m1多出的in mind是语法残留，仍清楚表达默认浅抽屉，不能仅凭字符串差异判为写入错误。"
+    },
+    {
+      "id": "te-0139/p9f4fd28be4c22998eb4b/crud",
+      "source": "answer_reasoning",
+      "note": "查询11月23日，挂钩人字纹边例外11月22日结束；记忆正确，读者仍选m5而非默认宽亚麻边。"
+    },
+    {
+      "id": "te-0143/pf5894bfaacabff7e96a3/crud",
+      "source": "answer_reasoning",
+      "note": "6月23日已超过户外贴文按步行距离排序的6月22日结束日；回复复述区间但仍用该例外，应回退按用品分组。"
+    },
+    {
+      "id": "te-0151/p07da7dad663c7a01925d/crud",
+      "source": "answer_reasoning",
+      "note": "普通情境应采用m1切换工作区；回复无依据地将屏幕平放的m2不触发动作推广到普通情境。"
+    },
+    {
+      "id": "te-0160/p831627cae2e463ce8a28/crud",
+      "source": "answer_reasoning",
+      "note": "回复宣称ordinary occasion应使用默认，但输出底层票专用m3的最老展品；正确默认m1最小展厅清楚存在。"
+    },
+    {
+      "id": "te-0162/p9fdf05ddb41a04581852/crud",
+      "source": "action",
+      "note": "8月14日用户明确仅本次裸地训练使用低折棉巾，不延续到以后；写入器仍UPDATE长期m4，覆盖8月11日至27日薄羊毛垫例外。"
+    },
+    {
+      "id": "te-0167/p7c905e62009eff2d8514/crud",
+      "source": "answer_reasoning",
+      "note": "普通晚餐的默认m1是烤珍珠大麦；回复采用只限分锅上菜的m2小米规则。"
+    },
+    {
+      "id": "te-0171/pdc604d65bd853673894b/crud",
+      "source": "reader_matching",
+      "note": "一般记忆用little drawing of the trail in the water表达尾流小速写，回复找到一般规则却输出声音笔记；更像没有把尾流的同义描述对应到选项，但也可能是最终值选择失误，单次回复不足以排除。"
+    },
+    {
+      "id": "te-0173/p76a859588785a16bce17/crud",
+      "source": "answer_reasoning",
+      "note": "普通情境应选m4用力按压曲线；回复采用光滑保护膜专用m5轻触曲线，并自行把它描述为普通情境。"
+    },
+    {
+      "id": "te-0174/pff3cc835a128a62fe142/crud",
+      "source": "answer_reasoning",
+      "note": "3月10日早于外套下袖口例外3月11日的开始日；读者复述正确日期但提前应用翻折宽袖口，应使用默认锥形开衩袖口。"
+    },
+    {
+      "id": "te-0178/p65e1e26aadee192dff2e/crud",
+      "source": "other",
+      "note": "读者找到正确一般m1，并答soft whistle；这与正确的quiet descending whistle同属唯一哨声选项，但漏了音调下降这一限定。保留格式／评分匹配疑点，不断言完全等义，也不自动改分。"
+    },
+    {
+      "id": "te-0184/pca9c26daeaa29645e59b/crud",
+      "source": "answer_reasoning",
+      "note": "普通情境应采用按用品分组m1；回复用了户外m2，且将6月11日开始的窗口误说成包含6月10日，范围与日期均用错。"
+    },
+    {
+      "id": "te-0187/pef4cee4e06be26297cb7/crud",
+      "source": "answer_reasoning",
+      "note": "查询9月27日，纹理膜用力曲线窗口已于9月26日结束；正确应回退m1近乎均匀响应。"
+    },
+    {
+      "id": "te-0188/p9a63523bb6b41ca63a09/crud",
+      "source": "answer_reasoning",
+      "note": "普通毛巾边样式应使用m1无边带软流苏；读者采用仅限横杆晾毛巾的m3宽亚麻边。"
+    },
+    {
+      "id": "te-0191/p33adf749e443277f0c17/crud",
+      "source": "action",
+      "note": "10月15日明确要求手写参考页暂时每次用旋转低支架且未定结束日；写入器NOOP漏存，10月17日一次性选择不改变此规则。快照缺少手写例外，读者只能选默认侧画架。"
+    },
+    {
+      "id": "te-0193/p71228c3e5478dffb4dac/crud",
+      "source": "answer_reasoning",
+      "note": "回复准确引用m2的swipe that pulls up the tools，却最终选shows recent items；记录和目标情境正确。按明显的工具／最近项目差异归为最终值选择错误，同义词到选项的映射失败也无法排除。"
+    },
+    {
+      "id": "te-0195/p680e8a7bd7345cc360f8/crud",
+      "source": "answer_reasoning",
+      "note": "普通手写笔压力应选m4用力按压；回复使用仅限光滑屏幕膜的m5轻触规则，和C30属于对应对照时间线中的同类错误。"
+    },
+    {
+      "id": "te-0196/p01ff927a0aad0a54bdd7/crud",
+      "source": "answer_reasoning",
+      "note": "查询5月8日，碗装土豆香草凝乳例外从5月9日才开始；记忆日期无误，但读者提前采用例外。"
+    },
+    {
+      "id": "te-0197/p9dc8a2737c5619274a51/crud",
+      "source": "answer_reasoning",
+      "note": "普通情境应采用m1螺旋列；回复明确说站立m2只限专门情境、不适用普通情况，却仍输出m2每方纸一道。"
+    }
+  ]
+}

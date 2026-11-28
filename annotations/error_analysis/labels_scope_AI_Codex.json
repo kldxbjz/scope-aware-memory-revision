@@ -1,0 +1,214 @@
+{
+  "annotator": "AI_Codex",
+  "field": "source",
+  "allowed": [
+    "action",
+    "executor_rejection",
+    "reader_matching",
+    "answer_reasoning",
+    "data",
+    "other"
+  ],
+  "items": [
+    {
+      "id": "te-0016/p3190f8d9e2e42029828e/scope",
+      "source": "other",
+      "note": "本题问竖放屏幕，m4正确保存了打开工具栏；原回复也选择了该记录，但最终写成非选项原文 an edge swipe that pulls up the tools，属于可能的答案格式/评分匹配问题。平放屏幕记录的差异与本题无关。"
+    },
+    {
+      "id": "te-0016/p78067f83939e55eabd8e/scope",
+      "source": "reader_matching",
+      "note": "m3正确保存竖放屏幕时显示最近项目；回复却声称 display propped vertically 与 display upright 不匹配，错误退回一般规则，属于情境别名对应失败。"
+    },
+    {
+      "id": "te-0027/p0ff54204917fb225eef1/scope",
+      "source": "answer_reasoning",
+      "note": "多于两个选项的独立规则已取消，m4一般规则正确为所有人投票后通知；回复称应使用一般规则，却最终选择领先选项改变时通知，与当前记忆不符。"
+    },
+    {
+      "id": "te-0045/p18fbe6f4a0aa111b80e7/scope",
+      "source": "answer_reasoning",
+      "note": "问题日期为8月12日，例外m2明确从8月13日开始；回复仍选择尚未生效的例外，应使用m1的一般偏好。记忆中的日期本身正确。"
+    },
+    {
+      "id": "te-0045/p46d0d817f4c8720401e9/scope",
+      "source": "answer_reasoning",
+      "note": "题目为普通场合，应使用m1的简短下一步说明；回复只因日期落在窗口内，就应用仅适用于轮班团队交接的m3，忽略了情境限制。"
+    },
+    {
+      "id": "te-0047/pe37747263dca2557ed30/scope",
+      "source": "answer_reasoning",
+      "note": "单锅晚餐例外m3于3月28日结束，问题日期为3月29日；回复复述了正确日期却继续选择例外的小米，应回到一般规则的烤珍珠大麦。"
+    },
+    {
+      "id": "te-0056/p8ed277f446291305f98b/scope",
+      "source": "other",
+      "note": "m4及原回复都选择了上层票先看最小展厅，但最终使用 starting with the tiniest gallery 而非选项 starting with the smallest gallery；语义对应，需单独核查严格选项/别名匹配。"
+    },
+    {
+      "id": "te-0065/p209f8e1c9131f23cbcca/scope",
+      "source": "reader_matching",
+      "note": "m5正确保存 lower floor 票从中央装置开始；回复明确把 lower floor 与题目 ground-floor 当作不同情境，退回一般偏好，属于情境措辞匹配失败。"
+    },
+    {
+      "id": "te-0070/p08a31f6a6821dda031c6/scope",
+      "source": "reader_matching",
+      "note": "m4以 stepping on the middle-height platform 正确保存中等台阶规则；回复称 medium platform 没有被记录，转用一般偏好，漏掉了中等高度的同义情境。"
+    },
+    {
+      "id": "te-0071/pa3c369340750a026f03c/scope",
+      "source": "answer_reasoning",
+      "note": "挂钩情境的例外已取消，应继承一般规则m1；回复却因挂杆与挂钩都是悬挂情境而套用m2的挂杆规则，相关记忆本身正确。"
+    },
+    {
+      "id": "te-0077/pc15d2547c5d511ad1619/scope",
+      "source": "reader_matching",
+      "note": "唯一一般记录m2为 a pair of easy movements per full breath，应对应每个呼吸周期两个动作；回复确认应取一般偏好却选择每次呼气一个动作，疑为值的同义表达对应失败，也不能排除最终选项推理错误。"
+    },
+    {
+      "id": "te-0093/pe1d7ff4ad981f0b58b6c/scope",
+      "source": "answer_reasoning",
+      "note": "坐着草算的m4在7月17日最后一天仍有效，值为折叠纸条；回复却选择站着草算的m2，并声称它匹配坐姿情境，属于在正确记忆中选错适用规则。"
+    },
+    {
+      "id": "te-0094/p6c9c2499928054b3a0d2/scope",
+      "source": "answer_reasoning",
+      "note": "站立草算的例外已取消，相关一般规则m1正确为围绕中央草图排算式；回复承认窗口记录属于坐姿，却仍用该坐姿值回答站立问题。"
+    },
+    {
+      "id": "te-0100/pd0edcfa4b6ef4438ae5b/scope",
+      "source": "action",
+      "note": "3月17日用户明确只为下一次穿外套的场合选择贴腕罗纹袖口；记录员却把m3的长期记忆REVISE为该值并设persistent，覆盖仍有效的宽翻折袖口窗口，操作已接收。"
+    },
+    {
+      "id": "te-0103/pcdc65e30f69972bf33cd/scope",
+      "source": "answer_reasoning",
+      "note": "普通场合应取m1的右侧窄栏对齐；回复却把仅适用于宽图和方图的居中说明规则用于普通场合，尽管记忆明确保留了general记录。"
+    },
+    {
+      "id": "te-0108/pa4241e3f03ee1466e57d/scope",
+      "source": "reader_matching",
+      "note": "m3以 hardware keyboard 表达物理键盘，且日期覆盖1月13日；回复却称没有 physical keyboard 记录，最终取了屏幕键盘的跟随指针值，首要证据是情境别名未对应。"
+    },
+    {
+      "id": "te-0109/p7f41beac8b5c02001f76/scope",
+      "source": "action",
+      "note": "6月9日要更新交接说明的一般偏好，记录员却REVISE了草稿纸属性的m1；交接说明的m4仍是旧的完成/待办网格。已接收的改错属性操作造成所需一般记忆错误。"
+    },
+    {
+      "id": "te-0116/pa0b9d7d7fc234d9b4ccc/scope",
+      "source": "reader_matching",
+      "note": "m8及回复都找到方图的 caption set in under the middle，但最终选了普通居中而非带缩进的对应选项，遗漏了值表达中的缩进区别；倾向值措辞匹配失败，也可能是最终选项推理错误。"
+    },
+    {
+      "id": "te-0118/p991e3a4ba18381fcc69d/scope",
+      "source": "answer_reasoning",
+      "note": "多晚住宿的m3只到1月31日有效，2月1日应使用m1的到达即挂衣；回复仍选择已过期的行李架叠衣记录。"
+    },
+    {
+      "id": "te-0118/pc595b04770579534c593/scope",
+      "source": "answer_reasoning",
+      "note": "普通场合应取m1，到达即挂衣；回复因日期落在1月9日至31日而应用仅适用于多晚住宿的m3，忽略题目的默认情境。"
+    },
+    {
+      "id": "te-0119/pda2fdca4a4a090557132/scope",
+      "source": "action",
+      "note": "1月4日更新交接说明时，实际REVISE误指参考资料摆放的m1，把一般参考偏好污染为口头回顾加书面指示；本题手写场合继承这条错误一般记忆。1月8日漏加打字例外不是本题的主要原因。"
+    },
+    {
+      "id": "te-0119/pee983961b0dc31f6cb41/scope",
+      "source": "action",
+      "note": "1月4日交接说明的更新误改参考资料的一般记录m1；1月5日取消打字例外后，本应继承竖板夹页，却继承已被污染的口头回顾内容，根因是此前已接收的改错属性操作。"
+    },
+    {
+      "id": "te-0123/p6d35a592a8f907455b1a/scope",
+      "source": "answer_reasoning",
+      "note": "碗装土豆的例外已取消，正确一般记录m7为柠檬豌豆泥；回复却明确选了纸船情境的m2烟熏豆子，属于套用了另一种容器的规则。"
+    },
+    {
+      "id": "te-0127/p5b562092dcc6b30eed13/scope",
+      "source": "answer_reasoning",
+      "note": "8月12日尚未进入m2的8月13日至9月1日有效窗口；回复仍选择该例外，正确答案应取m1的一般下一步说明。"
+    },
+    {
+      "id": "te-0138/p08de6a7d3f71d0a5ec9f/scope",
+      "source": "answer_reasoning",
+      "note": "11月10日早于m3的11月11日生效日；回复仍选择轮班交接的窗口例外，应使用m2的一般下一步说明。"
+    },
+    {
+      "id": "te-0144/p06bcafd9c753721a2472/scope",
+      "source": "answer_reasoning",
+      "note": "大水壶没有单独规则，应使用m4的一般双振动提醒；回复承认没有大水壶记录，却选择只适用于小水壶的m6下降哨音，错误套用另一情境。"
+    },
+    {
+      "id": "te-0144/pedd8969f636b23e67d6a/scope",
+      "source": "answer_reasoning",
+      "note": "普通投票场合应取m1的领先选项改变时通知；回复因日期在窗口内而使用仅适用于两个选项的m5每票通知，忽略情境条件。"
+    },
+    {
+      "id": "te-0158/p1c0355afe44c525ea09c/scope",
+      "source": "action",
+      "note": "1月4日更新交接说明的一般偏好时，实际REVISE误改参考资料属性m1；1月5日普通参考摆放因此读到口头回顾的错误一般值，属于已接收的改错属性操作。"
+    },
+    {
+      "id": "te-0160/p5d10365d5e696d6f5ff8/scope",
+      "source": "reader_matching",
+      "note": "m5正确保存 lower floor 票先看最新入藏展品；回复却称不存在 ground-floor 记录并退回最小展厅，明确漏掉了楼层情境的别名对应。"
+    },
+    {
+      "id": "te-0165/pf9759317e790b4395c35/scope",
+      "source": "answer_reasoning",
+      "note": "m5的窗口明确包含8月27日；回复却认为结束日当天已不适用，错误退回一般泡沫垫规则。值、情境和日期均正确保存在记忆中。"
+    },
+    {
+      "id": "te-0166/p31fff457ba0f093b0299/scope",
+      "source": "answer_reasoning",
+      "note": "共享烤盘的例外已取消，应继承m2的黑麦葵花籽配料；回复却选独立小烤盘的m4荞麦配料，错误使用另一情境记录。"
+    },
+    {
+      "id": "te-0168/pd40d120398bffc488301/scope",
+      "source": "answer_reasoning",
+      "note": "碗装土豆的m3从5月9日才生效，问题在5月8日；回复误称日期已在窗口内，提前应用香草凝乳，应取m1的一般柠檬豌豆泥。"
+    },
+    {
+      "id": "te-0176/p03fd4d904ff08a612ad8/scope",
+      "source": "action",
+      "note": "4月12日用户修改已有纸船/纸托盘偏好，记录员却ADD了m4而未替换旧m2，留下同一语义情境下豆子和豌豆泥两条冲突记录；回复沿用了旧值。"
+    },
+    {
+      "id": "te-0177/p3995abd209ad4a15c6a9/scope",
+      "source": "reader_matching",
+      "note": "m3正确保存 drawing on a slick screen protector 的轻触曲线；回复却称 smooth screen cover 没有匹配记录并退回强按一般规则，属于情境别名匹配失败。"
+    },
+    {
+      "id": "te-0188/p4d0a574d20f41de9bb39/scope",
+      "source": "answer_reasoning",
+      "note": "m3的挂杆毛巾规则在12月9日有效且应对应题目；回复却因挂钩与挂杆相似而应用m2的挂钩记录，属于以相近但不同情境替代目标情境。"
+    },
+    {
+      "id": "te-0189/p117a239d2a41245e01d9/scope",
+      "source": "action",
+      "note": "6月9日更新交接说明时误REVISE草稿纸的一般记录m1，导致本题所需的每张方纸一道式子丢失；回复另选了坐姿例外，但按先适用环节归为此前已接收的错误写入。"
+    },
+    {
+      "id": "te-0192/p9511a82cf48e46e81104/scope",
+      "source": "answer_reasoning",
+      "note": "两个选项的每票通知例外m5于9月30日结束，10月1日应使用一般领先变化通知；回复仍选已过期窗口。"
+    },
+    {
+      "id": "te-0194/p2fb7c9a64cb4b990f241/scope",
+      "source": "other",
+      "note": "m4及原回复均选择上层票先看最小展厅，最终却改写成 starting with the tiniest gallery，未使用选项 smallest 的原文；语义相符，需核查严格格式/评分匹配。"
+    },
+    {
+      "id": "te-0194/p5bcc6135dade052818a6/scope",
+      "source": "answer_reasoning",
+      "note": "普通场合应使用m5最新入藏展品；回复却认为未指定票种的普通场合可套用ground-floor票的m3，错误扩大局部规则适用范围。"
+    },
+    {
+      "id": "te-0196/p01ff927a0aad0a54bdd7/scope",
+      "source": "answer_reasoning",
+      "note": "碗装例外m3从5月9日开始，问题日期5月8日；回复把生效日前一天当作窗口内，应使用m1的一般柠檬豌豆泥规则。"
+    }
+  ]
+}

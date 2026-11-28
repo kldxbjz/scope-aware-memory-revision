@@ -181,3 +181,4 @@ for name in spec["readtime"]:
     print(f"    checks: {json.dumps(rb['checks'])}")
 
 print("\nPIPELINE CHECKS PASSED" if not problems else f"\nPIPELINE CHECKS FAILED: {problems}")
+sys.exit(1 if problems else 0)
