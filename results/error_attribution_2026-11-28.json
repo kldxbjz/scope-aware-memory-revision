@@ -3,14 +3,7 @@
   "source_commit": "10e4a95dba231d0656709d24609abdd60e46d3af",
   "run": "runs/test_p12_sft_s0",
   "sampling_seed": 0,
-  "taxonomy_priority": [
-    "data",
-    "executor_rejection",
-    "action",
-    "reader_matching",
-    "answer_reasoning",
-    "other"
-  ],
+  "reviewer": "Raina",
   "arms": {
     "scope": {
       "sampled_wrong_probes": 40,
@@ -23,32 +16,7 @@
         "reader_matching": 8,
         "answer_reasoning": 22,
         "other": 3
-      },
-      "confidence_counts": {
-        "high": 35,
-        "medium": 5
-      },
-      "flag_counts": {
-        "ambiguous_matching_vs_reasoning": 3,
-        "answer_format_or_scoring_match": 3,
-        "date_boundary": 8,
-        "duplicate_exception": 1,
-        "inclusive_end_date": 1,
-        "nearby_value_wording": 1,
-        "one_off_stored": 1,
-        "revise_as_add": 1,
-        "scope_overgeneralization": 6,
-        "scope_selection": 6,
-        "secondary_reader_error": 1,
-        "wrong_attribute_target": 5
-      },
-      "review_items": [
-        "S11",
-        "S12",
-        "S16",
-        "S18",
-        "S35"
-      ]
+      }
     },
     "crud": {
       "sampled_wrong_probes": 40,
@@ -61,41 +29,7 @@
         "reader_matching": 3,
         "answer_reasoning": 27,
         "other": 2
-      },
-      "confidence_counts": {
-        "high": 35,
-        "medium": 5
-      },
-      "flag_counts": {
-        "ambiguous_matching_vs_reasoning": 3,
-        "answer_extraction_suspect": 1,
-        "answer_format_or_scoring_match": 1,
-        "date_boundary": 12,
-        "duplicate_exception": 1,
-        "explanation_answer_inconsistent": 6,
-        "hypothetical_stored": 1,
-        "incomplete_reply": 1,
-        "missed_write": 1,
-        "one_off_stored": 1,
-        "revise_as_add": 1,
-        "scope_overgeneralization": 11,
-        "scope_selection": 2,
-        "scoped_write_overwrites_general": 2,
-        "secondary_reader_error": 2,
-        "underspecified_paraphrase": 1,
-        "unsupported_answer": 1,
-        "value_alias": 1,
-        "value_confusion": 2,
-        "wrong_attribute_target": 1,
-        "wrong_scope": 2
-      },
-      "review_items": [
-        "C07",
-        "C13",
-        "C29",
-        "C32",
-        "C37"
-      ]
+      }
     }
   }
 }

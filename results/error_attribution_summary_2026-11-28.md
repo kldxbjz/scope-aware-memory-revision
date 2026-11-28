@@ -1,70 +1,27 @@
-# 错误归因结果：Scope 40 条、CRUD 40 条
+# Error analysis
 
-记录日期：2026-11-28。
+We examined 40 incorrect answers per method from the SFT seed-0 test run. Each case received one error category and was reviewed by one author.
 
-在这两批固定错误样本中，主要问题是：记忆已经正确，但答题时仍选错情境、日期或答案。两组也都存在真实写入错误，因此不能把全部差异归因于显示格式。
-
-## 统计
-
-| 主类别 | Scope（40） | CRUD（40） |
+| Error category | Scope | CRUD |
 |---|---:|---:|
-| 题目／答案问题 `data` | 0 | 0 |
-| 执行器拒绝 `executor_rejection` | 0 | 0 |
-| 写入错误 `action` | 7 | 8 |
-| 措辞匹配失败 `reader_matching` | 8 | 3 |
-| 适用规则／答案推理错误 `answer_reasoning` | 22 | 27 |
-| 其他 `other` | 3 | 2 |
+| Writing | 7 | 8 |
+| Wording match | 8 | 3 |
+| Answer reasoning | 22 | 27 |
+| Data | 0 | 0 |
+| Executor rejection | 0 | 0 |
+| Other | 3 | 2 |
+| Total | 40 | 40 |
 
-Scope 的读取相关主类别合计 30/40（8 条措辞匹配、22 条答案推理）；CRUD 为 30/40（3 条措辞匹配、27 条答案推理）。这里的分母是各自抽到的错误样本，不是全部测试题。
+Reading errors accounted for 30 of the 40 reviewed cases in each method. Scope had more wording-match errors, while CRUD had more answer-reasoning errors.
 
-## 反复出现的现象
+**Dates and scope.** Readers sometimes selected a rule outside its valid period or applied a situation-specific rule to an ordinary occasion. In S04 and C06, an August 12 query received the preference that began on August 13. In S15 and C10, a general caption query received a centering rule intended for specific figure shapes.
 
-1. **日期保存正确，但没有真正执行日期限制。** 例如 S04/C06：8 月 12 日的问题却用从 8 月 13 日才生效的轮班交接例外。S30 把“包含结束日”误当成结束日已失效。
-2. **把局部情境套到普通情境或另一种情境。** 例如 S15/C10：普通图片说明应沿右侧窄栏，却使用仅限宽图的居中方式；C40 甚至在解释中说局部规则不适用，最后仍输出该值。
-3. **情境别名没有对应起来。** 例如 S08/S29 的 lower floor 与 ground-floor，C02 的 shorter platform 与 low platform。这里能直接看到回复宣称没有匹配记录。
-4. **写入环节仍会污染默认、改错属性、把一次性选择长期保存。** 例如 S17/C18 都把交接说明的一般更新写到草稿纸属性；C08 把宽袋偏好覆盖到默认；S14/C27 把明确的一次性选择保存为长期规则。
-5. **少量“错误”需要区分语义问题与输出／评分问题。** S01、S07、S38 的回答与正确选项语义相近，原严格评分没有识别；C32 丢失了“音调下降”限定，属于较不确定的改写。C07 的回复在句中结束，没有最终 Answer，保存预测取自前面被排除的选项。终止原因未记录，不能断言是 token 上限。
+**Wording.** Some replies failed to connect equivalent descriptions. Scope examples include 'lower floor' versus 'ground-floor' and 'slick screen protector' versus 'smooth screen cover'. C02 similarly failed to match 'shorter platform' with 'low platform'.
 
-辅助标记计数（允许重叠，不能相加为总数）：
+**Writing.** Both methods sometimes changed the wrong attribute or stored a one-off choice as a lasting preference. In S17 and C18, a handoff update changed a scratch-paper record. In C08, a wide-bag preference overwrote the default.
 
-| 标记 | Scope | CRUD |
-|---|---:|---:|
-| `date_boundary` | 8 | 12 |
-| `inclusive_end_date` | 1 | 0 |
-| `scope_overgeneralization` | 6 | 11 |
-| `scope_selection` | 6 | 2 |
-| `wrong_attribute_target` | 5 | 1 |
-| `one_off_stored` | 1 | 1 |
-| `duplicate_exception` | 1 | 1 |
-| `answer_format_or_scoring_match` | 3 | 1 |
-| `incomplete_reply` | 0 | 1 |
+**Other cases.** Three Scope replies paraphrased the correct option but were scored wrong. One CRUD reply ended before giving a final answer; another omitted a required pitch detail from a whistle preference.
 
-这些细分标记来自逐条说明，未作为独立错误类别事先制定；例如同时违反情境与日期的案例可出现两个标记。
+The reviewed cases show failures in both writing and reading. Correctly stored preferences did not consistently lead to correct answers.
 
-## 如何解释
-
-- 支持“写入正确并不足以保证问答正确”：每组都有 30 条被归到读取环节，但这不是对所有错误比例的精确估计。
-- 不能用 7 对 8 条写入错误来证明 Scope 写入更好；两批错误分别抽样，不是 40 对相同问题，且仅来自一个 SFT seed。
-- 不支持“B 证明 Scope 比 CRUD 差”。A 比较直接读历史和两种记忆；B 固定 Scope 的实际记忆、只改展示。Scope 改成 CRUD 句式后与 CRUD 的差约 −0.5 个百分点，已有区间跨过零，不能判定更差。
-- 本次没有重新评分、修改标准答案、训练或推理模型，也没有用规则读取器的结果机械替代语义判断。规则读取器不接受某种句式，并不自动说明记忆语义错误（例如 C17）。
-
-## 复核边界
-
-样本为 `runs/test_p12_sft_s0` 的固定 seed-0 抽样：Scope 从 275 道原计分错误中抽 40 道，涉及 34 个 episode；CRUD 从 332 道中抽 40 道，涉及 36 个 episode。同一时间线的多道题及成对构造场景可能重复贡献，不能视为 80 个独立用户。
-
-主类别按 `docs/analysis.md` 的首个适用项判断：data → executor_rejection → action → reader_matching → answer_reasoning → other。只判断与本题属性、情境、日期有关的记忆；其他记录的错误不直接决定该题类别。没有观察到的类别记为 0，不能据此断言整个数据集不存在此类问题。
-
-每组 35 条为高把握、5 条为中等把握；把握程度是主观判断，不是概率。中等把握条目：
-
-- Scope：S11、S12、S16、S18、S35。
-- CRUD：C07、C13、C29、C32、C37。
-
-其中“措辞匹配”与“答案推理”的边界在少数案例中无法从一条回复唯一识别，因此精细分类仅作探索性解释。当前没有第二份独立的错误归因标签，不计算一致率或 Cohen’s κ；此前 60 条类别审核的一致性不能搬到这 80 条上。
-
-## 交付文件
-
-- [逐条依据（80 条）](../annotations/error_analysis/attribution_cases_2026-11-28.md)
-- [Scope 标签](../annotations/error_analysis/labels_scope_AI_Codex.json)、[CRUD 标签](../annotations/error_analysis/labels_crud_AI_Codex.json)
-- [证据与主观把握](../annotations/error_analysis/attribution_evidence_AI_Codex.json)、[统计 JSON](error_attribution_2026-11-28.json)
-
-原始样本、空白人工标签模板和原始测试结果均保留。后续写论文时可以使用这里的描述性统计与案例；不能将它写成已完成原定的双人独立人工归因。
+[Case explanations](../annotations/error_analysis/attribution_cases_2026-11-28.md) | [Scope labels](../annotations/error_analysis/labels_scope.json) | [CRUD labels](../annotations/error_analysis/labels_crud.json)

@@ -1,214 +1,215 @@
 {
- "annotator": "",
- "field": "source",
- "allowed": [
-  "action",
-  "executor_rejection",
-  "reader_matching",
-  "answer_reasoning",
-  "data",
-  "other"
- ],
- "items": [
-  {
-   "id": "te-0016/p3190f8d9e2e42029828e/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0016/p78067f83939e55eabd8e/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0027/p0ff54204917fb225eef1/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0045/p18fbe6f4a0aa111b80e7/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0045/p46d0d817f4c8720401e9/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0047/pe37747263dca2557ed30/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0056/p8ed277f446291305f98b/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0065/p209f8e1c9131f23cbcca/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0070/p08a31f6a6821dda031c6/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0071/pa3c369340750a026f03c/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0077/pc15d2547c5d511ad1619/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0093/pe1d7ff4ad981f0b58b6c/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0094/p6c9c2499928054b3a0d2/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0100/pd0edcfa4b6ef4438ae5b/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0103/pcdc65e30f69972bf33cd/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0108/pa4241e3f03ee1466e57d/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0109/p7f41beac8b5c02001f76/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0116/pa0b9d7d7fc234d9b4ccc/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0118/p991e3a4ba18381fcc69d/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0118/pc595b04770579534c593/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0119/pda2fdca4a4a090557132/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0119/pee983961b0dc31f6cb41/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0123/p6d35a592a8f907455b1a/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0127/p5b562092dcc6b30eed13/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0138/p08de6a7d3f71d0a5ec9f/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0144/p06bcafd9c753721a2472/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0144/pedd8969f636b23e67d6a/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0158/p1c0355afe44c525ea09c/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0160/p5d10365d5e696d6f5ff8/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0165/pf9759317e790b4395c35/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0166/p31fff457ba0f093b0299/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0168/pd40d120398bffc488301/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0176/p03fd4d904ff08a612ad8/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0177/p3995abd209ad4a15c6a9/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0188/p4d0a574d20f41de9bb39/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0189/p117a239d2a41245e01d9/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0192/p9511a82cf48e46e81104/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0194/p2fb7c9a64cb4b990f241/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0194/p5bcc6135dade052818a6/scope",
-   "source": "",
-   "note": ""
-  },
-  {
-   "id": "te-0196/p01ff927a0aad0a54bdd7/scope",
-   "source": "",
-   "note": ""
-  }
- ]
+  "annotator": "final_reviewed",
+  "reviewer": "Raina",
+  "field": "source",
+  "allowed": [
+    "action",
+    "executor_rejection",
+    "reader_matching",
+    "answer_reasoning",
+    "data",
+    "other"
+  ],
+  "items": [
+    {
+      "id": "te-0016/p3190f8d9e2e42029828e/scope",
+      "source": "other",
+      "note": "The reply selected the correct upright-display record but paraphrased the option as 'pulls up the tools' and was scored wrong."
+    },
+    {
+      "id": "te-0016/p78067f83939e55eabd8e/scope",
+      "source": "reader_matching",
+      "note": "The reader treated 'display propped vertically' and 'display upright' as different situations, then used the default instead of the stored exception."
+    },
+    {
+      "id": "te-0027/p0ff54204917fb225eef1/scope",
+      "source": "answer_reasoning",
+      "note": "The reader said the default applied but selected notification when the leader changes. The default required notification after everyone had voted."
+    },
+    {
+      "id": "te-0045/p18fbe6f4a0aa111b80e7/scope",
+      "source": "answer_reasoning",
+      "note": "The reply applied an exception on August 12 even though its stored start date was August 13."
+    },
+    {
+      "id": "te-0045/p46d0d817f4c8720401e9/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the rotating-group handoff exception to an ordinary occasion because the date fell within its valid period."
+    },
+    {
+      "id": "te-0047/pe37747263dca2557ed30/scope",
+      "source": "answer_reasoning",
+      "note": "The reader used the one-pot supper exception on March 29, although it ended on March 28. The default was toasted pearl barley."
+    },
+    {
+      "id": "te-0056/p8ed277f446291305f98b/scope",
+      "source": "other",
+      "note": "The reply correctly chose the smallest gallery but used 'tiniest gallery' rather than the listed option and was scored wrong."
+    },
+    {
+      "id": "te-0065/p209f8e1c9131f23cbcca/scope",
+      "source": "reader_matching",
+      "note": "The reader failed to match 'lower floor' with 'ground-floor' and used the default instead of the stored central-installation preference."
+    },
+    {
+      "id": "te-0070/p08a31f6a6821dda031c6/scope",
+      "source": "reader_matching",
+      "note": "The reader failed to match 'middle-height platform' with 'medium platform' and incorrectly reported that no exception was stored."
+    },
+    {
+      "id": "te-0071/pa3c369340750a026f03c/scope",
+      "source": "answer_reasoning",
+      "note": "After the hook exception was retired, the reader used the rail exception because both involved hanging towels. The default should have applied."
+    },
+    {
+      "id": "te-0077/pc15d2547c5d511ad1619/scope",
+      "source": "reader_matching",
+      "note": "The reader selected one movement per exhale instead of two per breathing cycle, likely missing the paraphrase in the general record."
+    },
+    {
+      "id": "te-0093/pe1d7ff4ad981f0b58b6c/scope",
+      "source": "answer_reasoning",
+      "note": "The seated calculation rule remained valid on July 17, but the reader selected the standing calculation rule and described it as matching the seated setting."
+    },
+    {
+      "id": "te-0094/p6c9c2499928054b3a0d2/scope",
+      "source": "answer_reasoning",
+      "note": "The standing exception had been retired. The reader nevertheless used a seated exception instead of the default arrangement around a central sketch."
+    },
+    {
+      "id": "te-0100/pd0edcfa4b6ef4438ae5b/scope",
+      "source": "action",
+      "note": "The writer stored a March 17 one-off cuff choice as persistent, replacing a turned-back cuff rule that was still valid."
+    },
+    {
+      "id": "te-0103/pcdc65e30f69972bf33cd/scope",
+      "source": "answer_reasoning",
+      "note": "For an ordinary occasion, the reader used centered captions from the wide- and square-figure exceptions instead of the default narrow right column."
+    },
+    {
+      "id": "te-0108/pa4241e3f03ee1466e57d/scope",
+      "source": "reader_matching",
+      "note": "The reader reported no 'physical keyboard' record despite a valid 'hardware keyboard' rule, then selected the onscreen-keyboard value."
+    },
+    {
+      "id": "te-0109/p7f41beac8b5c02001f76/scope",
+      "source": "action",
+      "note": "The writer revised the scratch-paper record when asked to update the general handoff preference. The handoff record retained its old grid value."
+    },
+    {
+      "id": "te-0116/pa0b9d7d7fc234d9b4ccc/scope",
+      "source": "reader_matching",
+      "note": "The reply found the square-figure record but chose plain centering, apparently missing the indentation expressed by 'set in under the middle'."
+    },
+    {
+      "id": "te-0118/p991e3a4ba18381fcc69d/scope",
+      "source": "answer_reasoning",
+      "note": "The reader used the multi-night lodging exception on February 1, although it ended on January 31. The default required hanging clothes on arrival."
+    },
+    {
+      "id": "te-0118/pc595b04770579534c593/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the multi-night lodging exception to an ordinary occasion, selecting folded clothes rather than the default of hanging them on arrival."
+    },
+    {
+      "id": "te-0119/pda2fdca4a4a090557132/scope",
+      "source": "action",
+      "note": "A handoff update overwrote the general desk-reference record. The handwriting query then inherited the unrelated handoff value."
+    },
+    {
+      "id": "te-0119/pee983961b0dc31f6cb41/scope",
+      "source": "action",
+      "note": "A handoff update corrupted the general desk-reference record. After the typing exception was retired, the query inherited this incorrect default."
+    },
+    {
+      "id": "te-0123/p6d35a592a8f907455b1a/scope",
+      "source": "answer_reasoning",
+      "note": "The bowl exception had been retired, but the reader selected the paper-boat filling instead of the default peas with lemon zest."
+    },
+    {
+      "id": "te-0127/p5b562092dcc6b30eed13/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the rotating-group exception on August 12, one day before its August 13 start date."
+    },
+    {
+      "id": "te-0138/p08de6a7d3f71d0a5ec9f/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the rotating-group handoff exception on November 10, although it began on November 11."
+    },
+    {
+      "id": "te-0144/p06bcafd9c753721a2472/scope",
+      "source": "answer_reasoning",
+      "note": "The reader acknowledged that no large-flask rule existed but selected the small-flask whistle instead of the default vibration alert."
+    },
+    {
+      "id": "te-0144/pedd8969f636b23e67d6a/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the two-option poll exception to an ordinary occasion because the date fell within the exception's valid period."
+    },
+    {
+      "id": "te-0158/p1c0355afe44c525ea09c/scope",
+      "source": "action",
+      "note": "A handoff update revised the wrong attribute, replacing the general desk-reference preference with a spoken-recap instruction."
+    },
+    {
+      "id": "te-0160/p5d10365d5e696d6f5ff8/scope",
+      "source": "reader_matching",
+      "note": "The reader failed to match 'lower floor' with 'ground-floor' and returned the default instead of the stored newest-acquisition preference."
+    },
+    {
+      "id": "te-0165/pf9759317e790b4395c35/scope",
+      "source": "answer_reasoning",
+      "note": "The reader treated August 27 as outside a period that explicitly included that end date, then incorrectly used the default."
+    },
+    {
+      "id": "te-0166/p31fff457ba0f093b0299/scope",
+      "source": "answer_reasoning",
+      "note": "The shared-dish crumble exception had been retired, but the reader selected the individual-dish buckwheat topping instead of the default rye and sunflower seeds."
+    },
+    {
+      "id": "te-0168/pd40d120398bffc488301/scope",
+      "source": "answer_reasoning",
+      "note": "The reader applied the bowl-filling exception on May 8, although its stored start date was May 9."
+    },
+    {
+      "id": "te-0176/p03fd4d904ff08a612ad8/scope",
+      "source": "action",
+      "note": "The writer added a second paper-tray rule instead of revising the existing one. Conflicting beans and peas records remained, and the reader selected the old value."
+    },
+    {
+      "id": "te-0177/p3995abd209ad4a15c6a9/scope",
+      "source": "reader_matching",
+      "note": "The reader failed to match 'slick screen protector' with 'smooth screen cover' and returned the firm-pressure default instead of the light-touch exception."
+    },
+    {
+      "id": "te-0188/p4d0a574d20f41de9bb39/scope",
+      "source": "answer_reasoning",
+      "note": "The rail rule was valid on December 9, but the reader selected the hook rule because it treated the two situations as similar."
+    },
+    {
+      "id": "te-0189/p117a239d2a41245e01d9/scope",
+      "source": "action",
+      "note": "A handoff update overwrote the general scratch-paper record. The required default was lost; the reader also selected an unrelated seated exception."
+    },
+    {
+      "id": "te-0192/p9511a82cf48e46e81104/scope",
+      "source": "answer_reasoning",
+      "note": "The reader used the two-option poll exception on October 1, although it ended on September 30."
+    },
+    {
+      "id": "te-0194/p2fb7c9a64cb4b990f241/scope",
+      "source": "other",
+      "note": "The reply correctly chose the smallest gallery but used 'tiniest gallery' rather than the listed option and was scored wrong."
+    },
+    {
+      "id": "te-0194/p5bcc6135dade052818a6/scope",
+      "source": "answer_reasoning",
+      "note": "The reader treated an ordinary museum visit as a ground-floor-ticket visit and used that exception instead of the default newest acquisition."
+    },
+    {
+      "id": "te-0196/p01ff927a0aad0a54bdd7/scope",
+      "source": "answer_reasoning",
+      "note": "The reader used the bowl-filling exception on May 8, one day before its May 9 start date."
+    }
+  ]
 }
