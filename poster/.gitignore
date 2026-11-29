@@ -1,0 +1,7 @@
+# LaTeX build files (poster.pdf is kept)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz

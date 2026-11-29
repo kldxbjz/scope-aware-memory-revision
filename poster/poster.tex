@@ -1,0 +1,284 @@
+% Poster for 11-768 AI Agents (Carnegie Mellon University), poster session Tue 1 Dec 2026.
+% 48 x 36 in, landscape; the PDF is vector, so it also prints at other 4:3 sizes (e.g. 40 x 30 in).
+% Draft of 2026-11-29. Every number is the report's (results/ in the repository, commit 8c89308).
+% Build: pdflatex poster   (to redraw the figures, see README.md)
+\documentclass{article}
+\usepackage[paperwidth=48in,paperheight=36in,margin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\usepackage[scaled=0.95]{inconsolata}
+\usepackage{anyfontsize}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,raster}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\definecolor{ink}{HTML}{263238}
+\definecolor{muted}{HTML}{546E7A}
+\definecolor{crud}{HTML}{0072B2}
+\definecolor{scope}{HTML}{D55E00}
+\definecolor{reader}{HTML}{766294}
+\definecolor{band}{HTML}{263238}
+\definecolor{soft}{HTML}{EEF2F4}
+\definecolor{frame}{HTML}{CFD8DC}
+\definecolor{good}{HTML}{2E7D32}
+\definecolor{bad}{HTML}{C62828}
+
+\newcommand{\bodysize}{\fontsize{26}{33}\selectfont}
+\newcommand{\smallsize}{\fontsize{21.5}{27}\selectfont}
+\newcommand{\jsonsize}{\fontsize{20.5}{25}\selectfont}
+\newcommand{\exsize}{\fontsize{24.5}{31}\selectfont}
+\newcommand{\mn}{\textminus}
+\newcommand{\ci}[2]{{\smallsize[#1,\,#2]}}
+\newcommand{\cross}{\textcolor{bad}{\ding{55}}}
+\newcommand{\tick}{\textcolor{good}{\ding{51}}}
+\newcommand{\sq}[1]{\textcolor{#1}{\rule{0.62em}{0.62em}}}
+
+\setlist[itemize]{leftmargin=1.05em, itemsep=0.3em, topsep=0.25em, parsep=0pt,
+  label={\textcolor{muted}{\textbullet}}}
+\setlist[enumerate]{leftmargin=1.35em, itemsep=0.3em, topsep=0.25em, parsep=0pt, label={\textbf{\arabic*.}}}
+
+\newtcolorbox{panel}[2][]{enhanced, colback=white, colframe=frame, boxrule=2.5pt, arc=12pt,
+  left=24pt, right=24pt, top=16pt, bottom=18pt,
+  colbacktitle=band, coltitle=white, fonttitle=\fontsize{36}{42}\selectfont\bfseries,
+  toptitle=10pt, bottomtitle=10pt, lefttitle=24pt, title={#2}, #1}
+
+\newtcolorbox{mem}[1]{enhanced, colback=#1!5, colframe=#1, boxrule=0pt, leftrule=8pt, arc=0pt,
+  left=16pt, right=10pt, top=8pt, bottom=10pt, before upper=\raggedright}
+
+\newlength{\gut}\setlength{\gut}{0.7in}
+\newlength{\colw}
+\newlength{\colh}
+\newsavebox{\headbox}
+
+\begin{document}
+\setlength{\colw}{\dimexpr(\linewidth-2\gut)/3\relax}
+\bodysize\color{ink}\raggedright
+
+% ------------------------------------------------------------------------------------------- title band
+% The header is measured first, so that the three columns fill exactly the rest of the page.
+\sbox{\headbox}{\begin{minipage}[b]{\linewidth}
+\begin{tcolorbox}[enhanced, colback=band, colframe=band, boxrule=0pt, arc=14pt,
+  left=40pt, right=40pt, top=28pt, bottom=26pt]
+\color{white}
+{\fontsize{84}{96}\selectfont\bfseries Learning Scope-Aware Memory Revision for Evolving User Preferences\par}
+\vspace{22pt}
+{\fontsize{40}{48}\selectfont Zichu Wu \quad\textperiodcentered\quad Raina Qiu \quad\textperiodcentered\quad Hengkai Zheng
+\hfill{\fontsize{32}{40}\selectfont Carnegie Mellon University \quad\textperiodcentered\quad 11-768 AI Agents, Fall 2026}\par}
+\end{tcolorbox}
+
+\vspace{0.32in}
+\begin{tcolorbox}[colback=soft, colframe=ink, boxrule=0pt, leftrule=16pt, arc=0pt,
+  left=36pt, right=40pt, top=16pt, bottom=16pt]
+{\fontsize{37}{46}\selectfont\textbf{Main finding.} Explicit scope helps the \emph{reader}, not the \emph{writer}:
+the scope-aware lead on test (+2.7 points) equals its lead on gold memory, and it disappears when the same
+memories are shown as CRUD sentences.\par}
+\end{tcolorbox}
+\end{minipage}}
+\setlength{\colh}{\dimexpr\textheight-\ht\headbox-\dp\headbox-0.32in-2pt\relax}
+\noindent\usebox{\headbox}\par
+\vspace{0.32in}
+\nointerlineskip
+\noindent
+% ------------------------------------------------------------------------------------------- column 1
+\begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
+\begin{panel}{The problem}
+Assistants that talk with a user over weeks keep the user's preferences in an external memory, which a memory
+manager edits after every conversation. Preferences often change only for some situations or periods:
+\begin{itemize}
+\item \emph{``I usually take an aisle seat, but a window seat on scenic journeys.''}
+\item \emph{``For the next two weeks I want tea at work.''}
+\end{itemize}
+The memory must keep the general preference, add the exception, and later revise or retire it. An exception
+applied at the wrong time gives a wrong personalized answer.
+\begin{itemize}[leftmargin=1.45em, labelsep=0.4em]
+\item[\sq{crud}] \textbf{CRUD memory}: free-text sentences; the reader must infer when each applies.
+\item[\sq{scope}] \textbf{Scope-aware memory}: value, situation, validity period and a link to the general
+preference, as separate fields.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{Research question}
+With the same training evidence, does writing explicit scope make preference memory more accurate? And does
+a gain come from \textbf{writing} better records or from \textbf{reading} them better?\par\smallskip
+\textbf{H1}\enspace Scope-aware memory improves QA accuracy, especially on scoped exceptions.\par\smallskip
+\textbf{H2}\enspace Fine-tuning (SFT) improves both formats over prompting.
+\end{panel}
+\vfill
+\begin{panel}{Example: same content, read differently}
+\exsize
+\textbf{Test question, 2 Aug:} which stylus pressure response applies on \emph{an ordinary occasion}?
+Gold: \textbf{a firm-pressure response curve}.\par\medskip
+\begin{tcbraster}[raster columns=2, raster equal height=rows, raster column skip=20pt,
+  raster before skip=0pt, raster after skip=0pt]
+\begin{mem}{crud}
+\textbf{CRUD memory}\par\smallskip
+{\jsonsize\ttfamily
+\{"id": "m1", "text": "For stylus pressure response, the user prefers a firm-pressure response curve."\}\par\smallskip
+\{"id": "m2", "text": "For stylus pressure response when stylus work on a textured screen cover, the user prefers
+a nearly uniform stroke response."\}\par}
+\medskip
+\cross\ \emph{``The record that applies on this date and in this situation is m2 \dots''}\par
+\textbf{Answer}: a nearly uniform stroke response
+\end{mem}
+\begin{mem}{scope}
+\textbf{Scope-aware memory}\par\smallskip
+{\jsonsize\ttfamily
+\{"memory\_id": "m1", "value": "a firm-pressure response curve", "scope": "general", "validity":
+\{"kind": "persistent"\}, "relations": []\}\par\smallskip
+\{"memory\_id": "m2", "value": "a nearly uniform stroke response", "scope": "stylus work on a textured
+screen cover", "validity": \{"kind": "persistent"\}, "relations": [\{"type": "EXCEPTION\_TO", "target":
+"m1"\}]\}\par}
+\medskip
+\tick\ \emph{``The general record (m1) applies \dots\ an ordinary occasion without specifying a textured
+screen cover.''}\par
+\textbf{Answer}: a firm-pressure response curve
+\end{mem}
+\end{tcbraster}
+\medskip
+On all 531 test questions about ordinary occasions, the reader is right \textbf{79.7\%} of the time with SFT
+CRUD memory and \textbf{91.0\%} with SFT scope-aware memory.
+\end{panel}
+\vfill
+\begin{panel}{Data}
+\begin{itemize}
+\item \textbf{920 synthetic episodes}: train 600, dev 120, test 200. Each split has its own 28 preference
+attributes.
+\item An episode: one fictional user, 1--2 attributes, 4--8 dated conversations. Each event is one of six
+types: general update, scoped exception, exception revision, exception retirement, stable preference, clarify.
+\item \textbf{Questions} with 4 options ask which value applies in a situation on a date: \emph{target},
+\emph{default} (an ordinary occasion), \emph{neighbor}, \emph{boundary} (just outside a date window).
+2,027 on test.
+\item \textbf{Challenge set}: 24 harder episodes (dense, shared, confusable, chained, temporal, distractor),
+567 questions.
+\item Checks: shortcut classifiers reach only 28.9\% and 29.6\% (six classes); a label audit agrees on 58 of
+60 events ($\kappa = 0.96$).
+\end{itemize}
+\end{panel}
+\end{minipage}\hfill
+% ------------------------------------------------------------------------------------------- column 2
+\begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
+\begin{panel}{Approach}
+\centering
+\begin{tikzpicture}[x=1in, y=1in, font=\fontsize{23}{28}\selectfont,
+  bx/.style={draw=#1, fill=#1!7, line width=2.6pt, rounded corners=10pt, align=center, inner sep=6pt,
+             text=ink},
+  ar/.style={-{Stealth[length=22pt,width=18pt]}, line width=3pt, draw=#1},
+  lab/.style={font=\fontsize{25}{30}\selectfont\bfseries, text=ink, anchor=west}]
+\node[lab] at (0,8.1) {Training: matched supervision};
+\node[bx=muted, minimum width=3.85in, minimum height=1.25in] (t1) at (1.925,7.0) {Shared events +\\gold state changes};
+\node[bx=muted, minimum width=3.85in, minimum height=1.25in] (t2) at (6.7,7.0) {Targets projected\\to each format};
+\node[bx=muted, minimum width=3.85in, minimum height=1.25in] (t3) at (11.475,7.0) {LoRA SFT,\\3 seeds per format};
+\draw[ar=muted] (t1) -- (t2);
+\draw[ar=muted] (t2) -- (t3);
+\draw[frame, line width=2.5pt] (0,6.0) -- (13.4,6.0);
+\node[lab] at (0,5.55) {Rollout: every event, in date order};
+\node[bx=muted, minimum width=2.25in, minimum height=4.3in] (ev) at (1.125,2.45)
+  {\textbf{Dated}\\\textbf{event}\\[10pt]\smallsize the user's\\conversation};
+\node[bx=crud, minimum width=3.45in, minimum height=1.95in] (cw) at (4.7,3.5)
+  {\textbf{CRUD writer}\\\smallsize ADD, UPDATE,\\\smallsize DELETE, NOOP};
+\node[bx=scope, minimum width=3.45in, minimum height=1.95in] (sw) at (4.7,1.3)
+  {\textbf{Scope writer}\\\smallsize ADD, REVISE,\\\smallsize RETIRE, NOOP};
+\node[bx=crud, minimum width=3.25in, minimum height=1.95in] (cm) at (8.65,3.5)
+  {\textbf{CRUD memory}\\\smallsize free-text\\\smallsize sentences};
+\node[bx=scope, minimum width=3.25in, minimum height=1.95in] (sm) at (8.65,1.3)
+  {\textbf{Scope-aware}\\\textbf{memory}\\\smallsize value, situation,\\\smallsize validity, links};
+\node[bx=reader, minimum width=2.6in, minimum height=4.3in] (rd) at (12.1,2.45)
+  {\textbf{Frozen}\\\textbf{reader}\\[8pt]\smallsize same model\\\smallsize for both\\[8pt]
+   \smallsize$\downarrow$\\[4pt]\textbf{QA}\\\textbf{accuracy}};
+\draw[ar=crud] (ev.east |- cw.west) -- (cw.west);
+\draw[ar=scope] (ev.east |- sw.west) -- (sw.west);
+\draw[ar=crud] (cw) -- (cm);
+\draw[ar=scope] (sw) -- (sm);
+\draw[ar=crud] (cm.east) -- (rd.west |- cm.east);
+\draw[ar=scope] (sm.east) -- (rd.west |- sm.east);
+\end{tikzpicture}\par\medskip
+\raggedright\smallsize\textcolor{muted}{Each writer sees only the current event and its own memory; an executor
+applies valid operations and rejects invalid output. The reader gets the date, the question and four options.}
+\end{panel}
+\vfill
+\begin{panel}{Setup}
+\begin{itemize}
+\item \textbf{Writers}: Qwen3-4B-Instruct-2507 with LoRA (rank 16), 2 epochs on 3,573 training events,
+3 seeds per format. Both formats' targets come from the same gold state changes.
+\item \textbf{Baselines}: zero-shot and six-shot prompting. \textbf{References}: initial memory only (floor),
+gold memory (ceiling).
+\item \textbf{Reader}: the same frozen model answers from each format's own memory.
+\item Accuracy with 95\% episode-bootstrap intervals; settings frozen, test split evaluated once.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{1\enspace\textperiodcentered\enspace SFT works; scope-aware leads on test}
+\centering\includegraphics[width=0.9\linewidth]{figures/poster_main_results.pdf}\par\medskip
+\raggedright
+\begin{itemize}
+\item \textbf{H2 holds}: SFT beats prompting by \textbf{21--30 points} in both formats.
+\item \textbf{H1 holds on test}: 86.1\% vs.\ 83.3\%, \textbf{+2.7} \ci{+0.9}{+4.5}.
+\item With \textbf{gold memory} the gap is the same, +2.7 \ci{+1.2}{+4.2}: the lead arises when the
+memory is \emph{read}.
+\end{itemize}
+\end{panel}
+\end{minipage}\hfill
+% ------------------------------------------------------------------------------------------- column 3
+\begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
+\begin{panel}{2\enspace\textperiodcentered\enspace The lead comes from reading}
+\centering\includegraphics[width=0.74\linewidth]{figures/poster_readtime.pdf}\par\medskip
+\raggedright
+\begin{itemize}
+\item Shown as \textbf{CRUD sentences}, the same scope-aware memories score 82.8\%, no better than CRUD's own
+memory (83.3\%): display \textbf{+3.2} \ci{+1.9}{+4.5}, content \textbf{\mn0.5} \ci{\mn2.2}{+1.1}.
+\item Answering from the \textbf{raw history} instead of memory: 58.2\%, 25--28 points lower.
+\item A \textbf{30B-A3B reader} keeps the pattern: test lead +3.2, display +3.6.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}{3\enspace\textperiodcentered\enspace Not consistent across sets}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Scope-aware \mn\ CRUD (points) & Dev & Test & Challenge\\
+\midrule
+After SFT & \mn2.5 & \textbf{+2.7} & +0.4\\
+Format: gap on gold memory & +0.1 & +2.7 & +1.2\\
+Writing: loss vs.\ own gold & \mn2.5 & +0.0 & \mn0.8\\
+\bottomrule
+\end{tabular*}\par\medskip
+\smallsize After SFT, 95\% intervals: dev \ci{\mn5.2}{+0.3}, test \ci{+0.9}{+4.5}, challenge
+\ci{\mn2.9}{+4.0}. The splits share no attribute; per attribute the difference ranges from \mn33 to +13 points.
+\end{panel}
+\vfill
+\begin{panel}{Error analysis}
+80 wrong answers (40 per format, SFT seed 0): \textbf{30 of 40} in each format are \textbf{reading} errors.
+\begin{itemize}
+\item \textbf{Dates}: a rule applied outside its stored window.
+\item \textbf{Situation}: a situation's rule applied to an ordinary occasion.
+\item \textbf{Wording}: the same situation in other words not matched.
+\item \textbf{Writing} (7 scope-aware, 8 CRUD): a one-time choice stored as a lasting rule; the wrong
+record updated.
+\end{itemize}
+\end{panel}
+\vfill
+\begin{panel}[colback=soft]{Takeaways}
+\begin{enumerate}
+\item \textbf{Train the memory manager}: SFT, not prompting, makes both formats work (+21--30 points).
+\item \textbf{Explicit scope helps the reader more than the writer}; there is no consistent writing advantage.
+\item \textbf{Compare memory designs with writing and reading separated}, across evaluation sets and readers.
+\item The structure costs about \textbf{55\% more tokens} per test run.
+\end{enumerate}
+\smallskip
+{\smallsize\textcolor{muted}{\textbf{Limits and next steps}: synthetic, short English conversations; Qwen3
+models only. Next: an external benchmark, longer real conversations, one shared display for both formats.\\
+Code and results: github.com/kldxbjz/scope-aware-memory-revision}\par}
+\end{panel}
+\end{minipage}
+
+\end{document}
