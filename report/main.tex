@@ -18,6 +18,9 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{balance}
+\setlength{\titlebox}{5cm}
 
 \newcommand{\iv}[2]{[$#1$,\,$#2$]}
 \newcommand{\tsf}[1]{\textsc{#1}}
@@ -37,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-User preferences can change without replacing the general rule: a new preference may apply only in one situation or for a limited period. We compare memory managers trained to write generic CRUD records or explicit scope-aware records from the same evidence. We construct a 920-episode synthetic corpus and a 24-episode challenge set, then fine-tune Qwen3-4B-Instruct-2507 with three seeds per method. SFT improves preference-question accuracy by 21--30 points over prompting. On test, scope-aware memory reaches 86.1\% versus 83.3\% for CRUD, a gain of 2.7 points (95\% CI [0.9, 4.5]); dev and challenge do not show a consistent advantage. Rendering the same scope-aware memories as CRUD sentences reduces accuracy to 82.8\%, indicating that the test gain is associated with the display rather than a clear writing advantage. Both memories outperform reading the raw history by 25--28 points. A larger reader preserves the display benefit but removes the observed accuracy penalty of compact formatting. A review of 80 incorrect answers identifies errors in date use, situation selection, wording and memory updates. These results show why a comparison of memory representations needs to distinguish what the policy stores from how the reader uses it.
+User preferences may change only for a particular situation or period. We compare memory managers that write generic CRUD records or explicit scope-aware records using matched evidence and supervision. We build a 920-episode synthetic corpus and a 24-episode challenge set, then fine-tune Qwen3-4B-Instruct-2507 with three seeds per method. SFT improves question-answering accuracy by 21--30 points over prompting. Scope-aware memory leads on test (86.1\% versus 83.3\%; +2.7 points, 95\% CI [0.9, 4.5]), but not consistently on dev and challenge. Presenting the same scope-aware memories as CRUD sentences reduces accuracy to 82.8\%, linking the test gain to the display rather than a clear writing advantage. Both memories outperform reading the raw history by 25--28 points. A larger reader preserves the display benefit but removes the observed accuracy penalty of compact formatting. Reviewing 80 incorrect answers identifies failures in dates, situation selection, wording and memory updates. The evidence supports a reading benefit from explicit scope, without a consistent writing advantage.
 \end{abstract}
 
 \section{Introduction}
@@ -63,11 +66,11 @@ Our contributions are an executable preference-revision protocol with matched su
 
 \section{Related Work}
 
-\paragraph{Learned memory managers.} MemGPT \citep{packer2023memgpt} pages information between the context window and external storage, Mem0 \citep{chhikara2025mem0} extracts and consolidates salient facts, and A-Mem \citep{xu2025amem} links notes into an evolving network. Memory-R1 \citep{yan-etal-2026-memory} trains a Memory Manager that chooses ADD, UPDATE, DELETE or NOOP, together with an Answer Agent that selects and reasons over memory entries, using outcome-driven RL from only 152 QA pairs. Fine-Mem \citep{ma-etal-2026-fine} adds step-level rewards and evidence-anchored credit assignment for memory operations. Our CRUD arm adopts Memory-R1's operation set and its split into a memory manager and an Answer Agent, but trains the manager with SFT on projected gold operations; it is a Memory-R1-style baseline, not a reproduction. These systems store unscoped entries. We ask what changes when entries carry an explicit scope, validity and relations while supervision is held fixed.
+\paragraph{Memory management.} MemGPT \citep{packer2023memgpt} pages information between the context window and external storage, Mem0 \citep{chhikara2025mem0} extracts and consolidates salient facts, and A-Mem \citep{xu2025amem} links notes into an evolving network. Memory-R1 \citep{yan-etal-2026-memory} trains a Memory Manager that chooses ADD, UPDATE, DELETE or NOOP, together with an Answer Agent that selects and reasons over memory entries, using outcome-driven RL from only 152 QA pairs. Fine-Mem \citep{ma-etal-2026-fine} adds step-level rewards and evidence-anchored credit assignment for memory operations. Our CRUD arm adopts Memory-R1's operation set and its split into a memory manager and an Answer Agent, but trains the manager with SFT on projected gold operations; it is a Memory-R1-style baseline, not a reproduction. These systems store unscoped entries. We ask what changes when entries carry an explicit scope, validity and relations while supervision is held fixed.
 
-\paragraph{Evolving preferences and stale memory.} PAMU \citep{sun-etal-2026-preference} fuses sliding-window and exponential moving averages into a preference representation that tracks short-term fluctuations and long-term tendencies; it models gradual drift, whereas we model discrete exceptions with explicit conditions. STALE \citep{chao2026stale} tests whether agents notice that a later observation implicitly invalidates an earlier memory and finds a wide gap between retrieving updated evidence and acting on it; its CUPMem prototype strengthens write-time revision through structured state consolidation, and StateAuditor \citep{sun2026stateauditor} repairs responses that still depend on stale state. HorizonBench \citep{li2026horizonbench} generates months of conversation in which preferences change after life events and finds that all evaluated models choose outdated preferences more often than chance would predict. PrefEval \citep{zhao2025prefeval}, LoCoMo \citep{maharana2024locomo} and LongMemEval \citep{wu2025longmemeval} test preference following, long conversational memory and knowledge updates. These benchmarks mostly involve global changes; our protocol targets the distinction between a general update and a situation- or time-limited exception, with every intermediate memory state exactly scorable.
+\paragraph{Changing preferences.} PAMU \citep{sun-etal-2026-preference} fuses sliding-window and exponential moving averages into a preference representation that tracks short-term fluctuations and long-term tendencies; it models gradual drift, whereas we model discrete exceptions with explicit conditions. STALE \citep{chao2026stale} tests whether agents notice that a later observation implicitly invalidates an earlier memory and finds a wide gap between retrieving updated evidence and acting on it; its CUPMem prototype strengthens write-time revision through structured state consolidation, and StateAuditor \citep{sun2026stateauditor} repairs responses that still depend on stale state. HorizonBench \citep{li2026horizonbench} generates months of conversation in which preferences change after life events and finds that all evaluated models choose outdated preferences more often than chance would predict. PrefEval \citep{zhao2025prefeval}, LoCoMo \citep{maharana2024locomo} and LongMemEval \citep{wu2025longmemeval} test preference following, long conversational memory and knowledge updates. These benchmarks mostly involve global changes; our protocol targets the distinction between a general update and a situation- or time-limited exception, with every intermediate memory state exactly scorable.
 
-\paragraph{Evaluating memory designs.} End-to-end QA mixes several parts of a memory system. LongMemEval splits memory into indexing, retrieval and reading, and shows that the reading stage affects accuracy even when the right evidence is available \citep{wu2025longmemeval}. MemDelta \citep{wang2026memdelta} varies one component at a time and finds that swapping the language or embedding model can reverse a comparison. Memory Tax \citep{he2026memorytax} measures the net value of memory against direct retrieval from the raw history and finds it is often negative. MAPE \citep{ding2026mape} identifies composing evidence for the answering model as a recurring trait of effective memory designs. MemSyco-Bench \citep{xiang2026memsyco} tests whether agents respect a memory's applicable scope and use only valid memories. We apply this lens to a write-time representation: gold-memory references and display swaps separate writing from reading, a raw-history condition measures the net value of memory, and a second reader tests reader dependence.
+\paragraph{Memory evaluation.} End-to-end QA mixes several parts of a memory system. LongMemEval splits memory into indexing, retrieval and reading, and shows that the reading stage affects accuracy even when the right evidence is available \citep{wu2025longmemeval}. MemDelta \citep{wang2026memdelta} varies one component at a time and finds that swapping the language or embedding model can reverse a comparison. Memory Tax \citep{he2026memorytax} measures the net value of memory against direct retrieval from the raw history and finds it is often negative. MAPE \citep{ding2026mape} identifies composing evidence for the answering model as a recurring trait of effective memory designs. MemSyco-Bench \citep{xiang2026memsyco} tests whether agents respect a memory's applicable scope and use only valid memories. We apply this lens to a write-time representation: gold-memory references and display swaps separate writing from reading, a raw-history condition measures the net value of memory, and a second reader tests reader dependence.
 
 \section{Data}\label{sec:data}
 
@@ -303,6 +306,7 @@ Zichu Wu led implementation, training and evaluation. Raina Qiu contributed to p
 
 \bibliography{custom}
 
+\clearpage
 \appendix
 
 \section{Prompts}\label{app:prompts}
@@ -338,19 +342,19 @@ Before answering, say in one sentence which record applies on this date and in t
 
 \section{Worked example}
 Figure~\ref{fig:example} shows a test query where both memories contain the correct preferences, but the reader applies different records.
-\begin{figure*}[t]
+\begin{figure}[!htbp]
 \centering\small
-\fbox{\begin{minipage}{0.975\textwidth}
+\fbox{\begin{minipage}{0.94\columnwidth}
 \textbf{Question} (test episode te-0114, dated 2 August): \emph{Pick a value for stylus pressure response, dated August 2, with the setting described as an ordinary occasion.}\quad
 \textbf{Options:} a gradual midrange pressure curve $|$ a light-touch pressure curve $|$ a nearly uniform stroke response $|$ \underline{a firm-pressure response curve} (gold)
 \end{minipage}}\\[5pt]
-\begin{minipage}[t]{0.485\textwidth}\raggedright
+\begin{minipage}[t]{\columnwidth}\raggedright
 \textbf{CRUD memory}\\[2pt]
 {\footnotesize\ttfamily \{"id": "m1", "text": "For stylus pressure response, the user prefers a firm-pressure response curve."\}\\
 \{"id": "m2", "text": "For stylus pressure response when stylus work on a textured screen cover, the user prefers a nearly uniform stroke response."\}}\\[4pt]
 \textbf{Answer Agent} ($\times$): \emph{The record that applies on this date and in this situation is m2, which describes a nearly uniform stroke response when working on a textured screen cover. Answer: a nearly uniform stroke response}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.485\textwidth}\raggedright
+\end{minipage}\par\medskip
+\begin{minipage}[t]{\columnwidth}\raggedright
 \textbf{Scope-aware memory} (attribute and evidence ids not shown)\\[2pt]
 {\footnotesize\ttfamily \{"memory\_id": "m1", "value": "a firm-pressure response curve", "scope": "general", "validity": \{"kind": "persistent"\}, "relations": []\}\\
 \{"memory\_id": "m2", "value": "a nearly uniform stroke response", "scope": "stylus work on a textured screen cover", "validity": \{"kind": "persistent"\}, "relations": [\{"type": "EXCEPTION\_TO", "target": "m1"\}]\}}\\[4pt]
@@ -358,7 +362,7 @@ Figure~\ref{fig:example} shows a test query where both memories contain the corr
 \end{minipage}
 \caption{The same content in the two formats (test, SFT seed 0; both memories still hold the episode's two initial records). The 4B Answer Agent applies the situation-specific CRUD sentence to an ordinary occasion, but picks the general record from the scope-aware display. On the 531 test questions about ordinary occasions it answers 79.7\% correctly from SFT CRUD memory and 91.0\% from SFT scope-aware memory.}
 \label{fig:example}
-\end{figure*}
+\end{figure}
 
 \section{Additional results}\label{app:extra}
 
@@ -380,52 +384,98 @@ Gold memory & 86.9 & 89.6 & $+2.7$ \iv{+1.2}{+4.2} \\
 \label{tab:main}
 \end{table}
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lcccccl@{}}
+\begin{tabular}{@{}lr@{}}
 \toprule
- & \multicolumn{2}{c}{SFT accuracy} & \multicolumn{3}{c}{Scope $-$ CRUD (points)} & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}
-Episode set & CRUD & Scope & Total, after SFT & Format (gold memory) & Writing & Per seed (total) \\
+\multicolumn{2}{@{}l}{\textbf{Dev} (120 episodes; 1,170 probes)} \\
+Accuracy: CRUD / Scope & 88.8 / 86.3 \\
+Total QA gap & $-2.5$ \iv{-5.2}{+0.3} \\
+Gold-memory gap & $+0.1$ \iv{-2.4}{+2.5} \\
+Writing-loss gap & $-2.5$ \iv{-4.3}{-1.0} \\
+Per-seed QA gaps & all three $<0$ \\
 \midrule
-Dev & 88.8 & 86.3 & $-2.5$ \iv{-5.2}{+0.3} & $+0.1$ \iv{-2.4}{+2.5} & $-2.5$ \iv{-4.3}{-1.0} & all three $<0$ \\
-Test & 83.3 & 86.1 & $+2.7$ \iv{+0.9}{+4.5} & $+2.7$ \iv{+1.2}{+4.2} & $+0.0$ \iv{-1.5}{+1.3} & $+2.8$, $+0.8$, $+4.5$ \\
-Challenge & 80.6 & 81.0 & $+0.4$ \iv{-2.9}{+4.0} & $+1.2$ \iv{-2.6}{+4.9} & $-0.8$ \iv{-4.8}{+3.4} & $+6.7$, $-2.8$, $-2.6$ \\
+\multicolumn{2}{@{}l}{\textbf{Test} (200 episodes; 2,027 probes)} \\
+Accuracy: CRUD / Scope & 83.3 / 86.1 \\
+Total QA gap & $+2.7$ \iv{+0.9}{+4.5} \\
+Gold-memory gap & $+2.7$ \iv{+1.2}{+4.2} \\
+Writing-loss gap & $+0.0$ \iv{-1.5}{+1.3} \\
+Per-seed QA gaps & $+2.8$, $+0.8$, $+4.5$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Challenge} (24 episodes; 567 probes)} \\
+Accuracy: CRUD / Scope & 80.6 / 81.0 \\
+Total QA gap & $+0.4$ \iv{-2.9}{+4.0} \\
+Gold-memory gap & $+1.2$ \iv{-2.6}{+4.9} \\
+Writing-loss gap & $-0.8$ \iv{-4.8}{+3.4} \\
+Per-seed QA gaps & $+6.7$, $-2.8$, $-2.6$ \\
 \bottomrule
 \end{tabular}
-\caption{The SFT difference on dev (120 episodes, 1,170 probes), test (200, 2,027) and the challenge set (24, 567), split into format (the gap on gold memory) and writing (how much less the scope-aware policy loses against its own gold memory than the CRUD policy); total = format + writing. The split is post-hoc; for the challenge set it was computed for this report.}
+\caption{Accuracy (\%) and scope-aware minus CRUD differences (points). Intervals are 95\% episode bootstraps. Total QA gap = gold-memory gap + writing-loss gap.}
 \label{tab:sets}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[!htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccccc@{}}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
 \toprule
- & \multicolumn{2}{c}{Test (2,027 probes)} & \multicolumn{2}{c}{Dev (1,170)} & \multicolumn{2}{c}{Challenge (567)} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Reader & 4B & 30B-A3B & 4B & 30B-A3B & 4B & 30B-A3B \\
+Measure & 4B & 30B-A3B \\
 \midrule
-SFT CRUD memory & 83.3 & 81.9 & 88.8 & 85.4 & 80.6 & 83.3 \\
-SFT scope-aware memory & 86.1 & 85.1 & 86.3 & 86.1 & 81.0 & 82.2 \\
-Scope $-$ CRUD, SFT & $+2.7$ \iv{+0.9}{+4.5} & $+3.2$ \iv{+1.1}{+5.0} & $-2.5$ & $+0.7$ & $+0.4$ & $-1.1$ \\
-Scope $-$ CRUD, gold memory & $+2.7$ \iv{+1.2}{+4.2} & $+3.5$ \iv{+1.6}{+5.3} & $+0.1$ & $+2.6$ & $+1.2$ & $+0.2$ \\
-\midrule
-A: raw history, no memory & 58.2 & 57.5 & 50.8 & 50.9 & & \\
-\quad history $-$ SFT CRUD & $-25.2$ \iv{-28.0}{-22.4} & $-24.4$ \iv{-27.4}{-21.6} & $-37.9$ & $-34.4$ & & \\
-\quad history $-$ SFT scope-aware & $-27.9$ \iv{-30.4}{-25.4} & $-27.6$ \iv{-30.4}{-24.9} & $-35.5$ & $-35.2$ & & \\
-\midrule
-B: display part (original $-$ sentences) & $+3.2$ \iv{+1.9}{+4.5} & $+3.6$ \iv{+2.0}{+5.1} & $+2.0$ & $+2.6$ & & \\
-\quad content part (sentences $-$ CRUD) & $-0.5$ \iv{-2.2}{+1.1} & $-0.4$ \iv{-2.0}{+1.0} & $-4.4$ & $-1.8$ & & \\
-\quad compact $-$ replay & $-3.0$ \iv{-4.3}{-1.6} & $+0.1$ \iv{-1.5}{+1.6} & $-2.2$ & $+1.4$ & & \\
+SFT CRUD memory & 83.3 & 81.9 \\
+SFT scope memory & 86.1 & 85.1 \\
+Scope $-$ CRUD (SFT) & \begin{tabular}[t]{@{}c@{}}$+2.7$\\\iv{+0.9}{+4.5}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$+3.2$\\\iv{+1.1}{+5.0}\end{tabular} \\
+Scope $-$ CRUD (gold) & \begin{tabular}[t]{@{}c@{}}$+2.7$\\\iv{+1.2}{+4.2}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$+3.5$\\\iv{+1.6}{+5.3}\end{tabular} \\
+Raw history & 58.2 & 57.5 \\
+History $-$ CRUD & \begin{tabular}[t]{@{}c@{}}$-25.2$\\\iv{-28.0}{-22.4}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-24.4$\\\iv{-27.4}{-21.6}\end{tabular} \\
+History $-$ scope & \begin{tabular}[t]{@{}c@{}}$-27.9$\\\iv{-30.4}{-25.4}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-27.6$\\\iv{-30.4}{-24.9}\end{tabular} \\
+Display gap & \begin{tabular}[t]{@{}c@{}}$+3.2$\\\iv{+1.9}{+4.5}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$+3.6$\\\iv{+2.0}{+5.1}\end{tabular} \\
+Content gap & \begin{tabular}[t]{@{}c@{}}$-0.5$\\\iv{-2.2}{+1.1}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$-0.4$\\\iv{-2.0}{+1.0}\end{tabular} \\
+Compact $-$ replay & \begin{tabular}[t]{@{}c@{}}$-3.0$\\\iv{-4.3}{-1.6}\end{tabular} & \begin{tabular}[t]{@{}c@{}}$+0.1$\\\iv{-1.5}{+1.6}\end{tabular} \\
 \bottomrule
-\end{tabular}
-\caption{Robustness to the reader (post-hoc): the stored memories re-read by Qwen3-30B-A3B-Instruct-2507, with nothing else changed. B shows the scope-aware SFT memories in other displays; display part + content part = scope $-$ CRUD. The challenge set has no A or B runs. Dev intervals and B on gold memory are in the repository.}
+\end{tabularx}
+\caption{Reader comparison on test (2,027 probes). Accuracies are percentages; differences are points, with 95\% episode-bootstrap intervals where reported. Display gap compares original scope memory with its sentence rendering; content gap compares that rendering with CRUD memory.}
 \label{tab:reader}
-\end{table*}
+\end{table}
 
-\begin{table}[h]
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+Measure & 4B & 30B-A3B \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Dev (1,170 probes)}} \\
+SFT CRUD memory & 88.8 & 85.4 \\
+SFT scope memory & 86.3 & 86.1 \\
+Scope $-$ CRUD (SFT) & $-2.5$ & $+0.7$ \\
+Scope $-$ CRUD (gold) & $+0.1$ & $+2.6$ \\
+Raw history & 50.8 & 50.9 \\
+History $-$ CRUD & $-37.9$ & $-34.4$ \\
+History $-$ scope & $-35.5$ & $-35.2$ \\
+Display gap & $+2.0$ & $+2.6$ \\
+Content gap & $-4.4$ & $-1.8$ \\
+Compact $-$ replay & $-2.2$ & $+1.4$ \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Challenge (567 probes)}} \\
+SFT CRUD memory & 80.6 & 83.3 \\
+SFT scope memory & 81.0 & 82.2 \\
+Scope $-$ CRUD (SFT) & $+0.4$ & $-1.1$ \\
+Scope $-$ CRUD (gold) & $+1.2$ & $+0.2$ \\
+\bottomrule
+\end{tabularx}
+\caption{Reader comparison on dev and challenge. Accuracies are percentages; differences are points. History and display controls were run on dev and test, not on challenge.}
+\label{tab:reader_other}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\columnwidth]{figures/report_fig_attributes_column.pdf}
+\caption{Scope-aware minus CRUD after SFT for each of the 28 attributes of test and of dev (post-hoc). The splits share no attribute.}
+\label{fig:attributes}
+\end{figure}
+\clearpage
+\balance
+\par\noindent\begin{minipage}{\columnwidth}
 \centering\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -451,11 +501,11 @@ Exception retirement & 97.4 & 98.3 & 90.5 & 90.5 \\
 Stable preference & 95.7 & 95.4 & 95.5 & 93.9 \\
 \bottomrule
 \end{tabular}
-\caption{Teacher-forced write metrics after SFT (three seeds pooled; rule-reader diagnostics, post-hoc). Each output is applied to the gold memory before its event.}
+\captionof{table}{Teacher-forced write metrics after SFT (three seeds pooled; rule-reader diagnostics, post-hoc). Each output is applied to the gold memory before its event.}
 \label{tab:tf}
-\end{table}
+\end{minipage}\par\medskip
 
-\begin{table}[h]
+\par\noindent\begin{minipage}{\columnwidth}
 \centering\footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
@@ -469,16 +519,11 @@ Shared & 78.7 & 78.3 & $-0.3$ \\
 Temporal & 67.4 & 66.7 & $-0.8$ \\
 \bottomrule
 \end{tabular}
-\caption{Challenge set, SFT accuracy by stressor (four episodes each; descriptive). The chain result comes mostly from one episode, on which CRUD answers 49\%.}
+\captionof{table}{Challenge set, SFT accuracy by stressor (four episodes each; descriptive). The chain result comes mostly from one episode, on which CRUD answers 49\%.}
 \label{tab:stressors}
-\end{table}
+\end{minipage}\par\medskip
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/report_fig_attributes.pdf}
-\caption{Scope-aware minus CRUD after SFT for each of the 28 attributes of test and of dev (post-hoc). The splits share no attribute.}
-\label{fig:attributes}
-\end{figure*}
+
 
 \section{Larger reader}\label{app:bigreader}
 The larger reader is Qwen3-30B-A3B-Instruct-2507 (revision \texttt{0d7cf239}, every file's size and hash pinned in the repository), run with prompt version 3, greedy decoding, the 160-token budget and batch size 64. Since all 80\,GB GPUs of the cluster were busy, each job used two 48\,GB GPUs with the first 24 decoder layers (plus embeddings, final norm and output layer) on one and the other 24 on the other. The first attempt let the \texttt{accelerate} library place the layers; every reply was garbage and none had the ``Answer:'' line. A check job showed that on these nodes all 40 direct GPU-to-GPU copies of random tensors differed from the source although the driver reported peer access, while all 20 copies through host memory were exact. We therefore copy every tensor that crosses between the GPUs through host memory, and replace the library's loop over the experts of each mixture-of-experts block by the same loop with the routing sorted once per layer; outputs were bit-identical on the tested layers and 24 greedy tokens. Checks confirmed that only the reader differs from the 4B runs (same episodes, memories and prompts) and that every probe was answered once per condition (24,570 answers on dev, 47,103 on test and the challenge set). The re-reads took 21 hours of two-GPU jobs.

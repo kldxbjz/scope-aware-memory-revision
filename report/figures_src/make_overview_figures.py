@@ -150,8 +150,34 @@ def readtime():
                ['4B reader','30B-A3B reader'],loc='upper center',ncol=2,frameon=False)
     save(fig,'report_readtime_controls')
 
+def attribute_column():
+    data=load('results/posthoc/dev_vs_test.json')
+    fig,ax=plt.subplots(figsize=(3.25,2.05))
+    fig.subplots_adjust(left=.12,right=.98,top=.98,bottom=.24)
+    ax.set(xlim=(-36,16),ylim=(-.35,1.85),yticks=[])
+    ax.grid(axis='x',alpha=.16)
+    ax.spines['left'].set_visible(False)
+    ax.axvline(0,color='#B8C0C7',lw=.8)
+    for split,y,c,filled in [('test',1.1,ORANGE,True),('dev',0,BLUE,False)]:
+        rows=data['splits'][split]['per_family']
+        xs=sorted(100*f['total'] for f in rows)
+        placed=[]
+        for x in xs:
+            candidates=[0]+[sign*j*.065 for j in range(1,8) for sign in (1,-1)]
+            dy=next((dy for dy in candidates if all(abs(x-px)>1.7 or abs(dy-py)>.06 for px,py in placed)),0)
+            placed.append((x,dy))
+            ax.plot(x,y+dy,marker='o',ms=3.5,mfc=c if filled else 'white',mec=c,mew=.75)
+        overall=100*data['splits'][split]['by_unit']['episode']['all']['total']['mean']
+        ax.plot([overall,overall],[y-.28,y+.28],color=c,lw=1.5)
+        ahead=data['splits'][split]['family_spread']['scope_ahead']
+        ax.text(-35.5,y+.38,f'{split.title()}: {overall:+.1f} overall; ahead on {ahead}/28 attributes',
+                fontsize=7.0,va='bottom',color=INK)
+    ax.set_xlabel('Scope-aware minus CRUD (points)')
+    save(fig,'report_fig_attributes_column')
+
 architecture()
 main_results()
 decomposition()
 readtime()
-print('Wrote four figures as vector PDF and 300-DPI PNG; architecture also saved as SVG.')
+attribute_column()
+print('Wrote architecture and result figures as vector PDF and 300-DPI PNG; architecture also saved as SVG.')
