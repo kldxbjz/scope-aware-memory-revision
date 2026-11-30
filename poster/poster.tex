@@ -80,9 +80,8 @@
 \vspace{0.32in}
 \begin{tcolorbox}[colback=soft, colframe=ink, boxrule=0pt, leftrule=16pt, arc=0pt,
   left=36pt, right=40pt, top=16pt, bottom=16pt]
-{\fontsize{37}{46}\selectfont\textbf{Main finding.} Explicit scope helps the \emph{reader}, not the \emph{writer}:
-the scope-aware lead on test (+2.7 points) equals its lead on gold memory, and it disappears when the same
-memories are shown as CRUD sentences.\par}
+{\fontsize{37}{46}\selectfont\textbf{Main finding.} Scope-aware memory improves test QA by 2.7 percentage points.
+Display controls show that memory presentation largely explains the gain.\par}
 \end{tcolorbox}
 \end{minipage}}
 \setlength{\colh}{\dimexpr\textheight-\ht\headbox-\dp\headbox-0.32in-2pt\relax}
@@ -109,8 +108,8 @@ between records in separate fields.
 \end{panel}
 \vfill
 \begin{panel}{Research questions}
-Does explicit scope improve preference QA under matched training? If accuracy improves, does the gain come
-from more accurate memory updates or from how the reader uses the records?\par\smallskip
+Does explicit scope improve preference QA under the same training conditions?\par\smallskip
+How much of the gain comes from memory updates, and how much from memory presentation?\par\smallskip
 \textbf{H1:} Scope-aware memory improves QA, especially on scoped-exception questions.\par\smallskip
 \textbf{H2:} SFT improves both formats over zero-shot and six-shot prompting.
 \end{panel}
@@ -146,8 +145,8 @@ screen cover.''}\par
 \end{mem}
 \end{tcbraster}
 \medskip
-On all 531 test questions about ordinary occasions, the reader is right \textbf{79.7\%} of the time with SFT
-CRUD memory and \textbf{91.0\%} with SFT scope-aware memory.
+On 531 default questions in the test set, QA accuracy is \textbf{79.7\%} with CRUD memory and
+\textbf{91.0\%} with scope-aware memory.
 \end{panel}
 \vfill
 \begin{panel}{Data}
