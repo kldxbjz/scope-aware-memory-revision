@@ -187,12 +187,16 @@ types: general update, scoped exception, exception revision, exception retiremen
 \vfill
 \begin{panel}{1\enspace\textperiodcentered\enspace SFT improves both memory formats}
 \centering\includegraphics[width=0.9\linewidth]{figures/poster_main_results.pdf}\par\medskip
-{\smallsize\textcolor{muted}{Test QA accuracy. Blue: CRUD. Orange: scope-aware. Differences are computed
-before rounding.}\par}\medskip
+{\smallsize\textcolor{muted}{\emph{Error bars show 95\% episode-bootstrap CIs. Differences use unrounded
+scores.}}\par}\medskip
 \raggedright
-SFT improves test QA by \textbf{21 to 30 percentage points} over prompting across the two formats.\par\medskip
-Scope-aware memory reaches \textbf{86.1\%}, compared with \textbf{83.3\%} for CRUD: a gain of
-\textbf{2.7 points}, with a 95\% interval of \textbf{\ci{0.9}{4.5}}.
+\begin{itemize}
+\item \textbf{Both memory formats benefit from SFT.} Compared with zero-shot and six-shot prompting,
+SFT improves test QA by \textbf{21--30~pp}. SFT scores are averaged over \textbf{3 training seeds}.
+\item \textbf{Scope-aware memory leads on test.} With the same frozen Answer Agent, scope-aware memory
+reaches \textbf{86.1\%}, compared with \textbf{83.3\%} for CRUD. The difference is \textbf{+2.7~pp},
+with a \textbf{95\% CI of [0.9, 4.5]}.
+\end{itemize}
 \end{panel}
 \end{minipage}\hfill
 % ------------------------------------------------------------------------------------------- column 3
