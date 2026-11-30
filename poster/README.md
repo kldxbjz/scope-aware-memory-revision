@@ -1,12 +1,13 @@
 # Poster (11-768, poster session Tue 1 Dec 2026)
 
-Draft of 2026-11-29. One page, 48 × 36 in (122 × 91 cm), landscape. The PDF is vector with all fonts embedded, so
-it also prints at any other 4:3 size (40 × 30 in, 36 × 27 in) without changes.
+Draft of 2026-11-29. One page, 48 × 36 in (122 × 91 cm), landscape. Text and data figures are vector with
+embedded fonts; the Approach panel embeds the selected PNG architecture figure.
 
 ## Files
 
 - `poster.pdf`: the poster.
-- `poster.tex`: the source (pdfLaTeX). The approach diagram is drawn in it with TikZ.
+- `poster.tex`: the source (pdfLaTeX). The Approach panel uses `figures/architecture_selected.png`.
+- `figures/architecture_selected.png`: the selected full architecture figure, included at its original aspect ratio.
 - `figures/poster_main_results.*`, `figures/poster_readtime.*`: poster versions of the report's main-results and
   read-time figures (same data and colours, larger type, panels stacked), drawn by
   `figures_src/make_poster_figures.py` from `results/test_p12/report.json`,
