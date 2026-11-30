@@ -174,12 +174,15 @@ types: general update, scoped exception, exception revision, exception retiremen
 \end{panel}
 \vfill
 \begin{panel}{Experimental setup}
-We fine-tune Qwen3-4B-Instruct-2507 with LoRA rank 16 for 2 epochs on 3,573 training events, using 3 seeds
-per format. Baselines use the same model with zero-shot or six-shot prompting.\par\medskip
-The Answer Agent uses the frozen base model without a LoRA adapter. Initial-only and gold memories provide
-reference conditions.\par\medskip
-Main test settings were frozen before evaluation. SFT scores average over 3 seeds. Error bars show 95\%
-episode-bootstrap intervals; differences use paired resampling.
+\begin{itemize}
+\item \textbf{Writers \& SFT:} Qwen3-4B-Instruct-2507 with LoRA (rank 16), trained for 2 epochs on
+3,573 events using 3 seeds per format.
+\item \textbf{Prompt baselines:} Zero-shot and six-shot prompting with the same base model.
+\item \textbf{Answer Agent:} Frozen base model without a LoRA adapter.
+\item \textbf{Reference conditions:} Initial-only and gold memories.
+\item \textbf{Evaluation:} Settings frozen before testing. SFT scores averaged over 3 seeds.
+95\% episode-bootstrap intervals; paired resampling for differences.
+\end{itemize}
 \end{panel}
 \vfill
 \begin{panel}{1\enspace\textperiodcentered\enspace SFT improves both memory formats}
