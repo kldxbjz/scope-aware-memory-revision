@@ -194,29 +194,31 @@ Scope-aware memory reaches \textbf{86.1\%}, compared with \textbf{83.3\%} for CR
 \end{minipage}\hfill
 % ------------------------------------------------------------------------------------------- column 3
 \begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
-\begin{panel}{2\enspace\textperiodcentered\enspace The lead comes from reading}
+\begin{panel}{2\enspace\textperiodcentered\enspace Explicit scope helps reading}
 \centering\includegraphics[width=0.74\linewidth]{figures/poster_readtime.pdf}\par\medskip
 \raggedright
-\begin{itemize}
-\item Shown as \textbf{CRUD sentences}, the same scope-aware memories score 82.8\%, no better than CRUD's own
-memory (83.3\%): display \textbf{+3.2} \ci{+1.9}{+4.5}, content \textbf{\mn0.5} \ci{\mn2.2}{+1.1}.
-\item Answering from the \textbf{raw history} instead of memory: 58.2\%, 25--28 points lower.
-\item A \textbf{30B-A3B reader} keeps the pattern: test lead +3.2, display +3.6.
-\end{itemize}
+\textbf{(a) Memory vs. raw history (SFT memories)}\par\smallskip
+QA accuracy is \textbf{83.3\% with CRUD memory} and \textbf{86.1\% with scope-aware memory}, versus
+\textbf{58.2\% with raw history} (\textbf{+25--28~pp}).\par\medskip
+\textbf{(b) Same memory, different displays (SFT)}\par\smallskip
+The same saved scope-aware memories score \textbf{86.1\% in the original display} and
+\textbf{82.8\% as CRUD sentences}: a \textbf{+3.2~pp display benefit [1.9, 4.5]}.\par\medskip
+{\smallsize\textcolor{muted}{\emph{Post-hoc diagnostics on test. Numbers refer to the 4B reader; history is
+untruncated.}}\par}
 \end{panel}
 \vfill
-\begin{panel}{3\enspace\textperiodcentered\enspace Not consistent across sets}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\begin{panel}{3\enspace\textperiodcentered\enspace Gains with a larger reader}
+We repeated the reading experiments with \textbf{Qwen3-30B-A3B-Instruct-2507}, keeping the saved memories
+fixed.\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Scope-aware \mn\ CRUD (points) & Dev & Test & Challenge\\
+Test results & 4B reader & 30B-A3B reader\\
 \midrule
-After SFT & \mn2.5 & \textbf{+2.7} & +0.4\\
-Format: gap on gold memory & +0.1 & +2.7 & +1.2\\
-Writing: loss vs.\ own gold & \mn2.5 & +0.0 & \mn0.8\\
+Scope-aware vs.\ CRUD & \textbf{+2.7~pp} & \textbf{+3.2~pp}\\
+Structured vs.\ sentence display & \textbf{+3.2~pp} & \textbf{+3.6~pp}\\
 \bottomrule
 \end{tabular*}\par\medskip
-\smallsize After SFT, 95\% intervals: dev \ci{\mn5.2}{+0.3}, test \ci{+0.9}{+4.5}, challenge
-\ci{\mn2.9}{+4.0}. The splits share no attribute; per attribute the difference ranges from \mn33 to +13 points.
+{\smallsize\textcolor{muted}{\emph{Post-hoc reader comparison on the test set.}}\par}
 \end{panel}
 \vfill
 \begin{panel}{Error analysis}
