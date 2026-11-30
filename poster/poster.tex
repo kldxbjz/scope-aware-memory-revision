@@ -103,16 +103,16 @@ The memory must keep the general preference, add the exception, and later revise
 applied at the wrong time gives a wrong personalized answer.
 \begin{itemize}[leftmargin=1.45em, labelsep=0.4em]
 \item[\sq{crud}] \textbf{CRUD memory}: free-text sentences; the reader must infer when each applies.
-\item[\sq{scope}] \textbf{Scope-aware memory}: value, situation, validity period and a link to the general
-preference, as separate fields.
+\item[\sq{scope}] \textbf{Scope-aware memory}: stores the value, situation, validity period, and links
+between records in separate fields.
 \end{itemize}
 \end{panel}
 \vfill
-\begin{panel}{Research question}
-With the same training evidence, does writing explicit scope make preference memory more accurate? And does
-a gain come from \textbf{writing} better records or from \textbf{reading} them better?\par\smallskip
-\textbf{H1}\enspace Scope-aware memory improves QA accuracy, especially on scoped exceptions.\par\smallskip
-\textbf{H2}\enspace Fine-tuning (SFT) improves both formats over prompting.
+\begin{panel}{Research questions}
+Does explicit scope improve preference QA under matched training? If accuracy improves, does the gain come
+from more accurate memory updates or from how the reader uses the records?\par\smallskip
+\textbf{H1:} Scope-aware memory improves QA, especially on scoped-exception questions.\par\smallskip
+\textbf{H2:} SFT improves both formats over zero-shot and six-shot prompting.
 \end{panel}
 \vfill
 \begin{panel}{Example: same content, read differently}
@@ -152,8 +152,8 @@ CRUD memory and \textbf{91.0\%} with SFT scope-aware memory.
 \vfill
 \begin{panel}{Data}
 \begin{itemize}
-\item \textbf{920 synthetic episodes}: train 600, dev 120, test 200. Each split has its own 28 preference
-attributes.
+\item \textbf{920 episodes, 5,466 labeled conversation events, and 9,208 QA probes.} SFT uses
+\textbf{3,573 training events}.
 \item An episode: one fictional user, 1--2 attributes, 4--8 dated conversations. Each event is one of six
 types: general update, scoped exception, exception revision, exception retirement, stable preference, clarify.
 \item \textbf{Questions} with 4 options ask which value applies in a situation on a date: \emph{target},
@@ -207,26 +207,23 @@ types: general update, scoped exception, exception revision, exception retiremen
 applies valid operations and rejects invalid output. The reader gets the date, the question and four options.}
 \end{panel}
 \vfill
-\begin{panel}{Setup}
-\begin{itemize}
-\item \textbf{Writers}: Qwen3-4B-Instruct-2507 with LoRA (rank 16), 2 epochs on 3,573 training events,
-3 seeds per format. Both formats' targets come from the same gold state changes.
-\item \textbf{Baselines}: zero-shot and six-shot prompting. \textbf{References}: initial memory only (floor),
-gold memory (ceiling).
-\item \textbf{Reader}: the same frozen model answers from each format's own memory.
-\item Accuracy with 95\% episode-bootstrap intervals; settings frozen, test split evaluated once.
-\end{itemize}
+\begin{panel}{Experimental setup}
+We fine-tune Qwen3-4B-Instruct-2507 with LoRA rank 16 for 2 epochs on 3,573 training events, using 3 seeds
+per format. Baselines use the same model with zero-shot or six-shot prompting.\par\medskip
+The Answer Agent uses the frozen base model without a LoRA adapter. Initial-only and gold memories provide
+reference conditions.\par\medskip
+Main test settings were frozen before evaluation. SFT scores average over 3 seeds. Error bars show 95\%
+episode-bootstrap intervals; differences use paired resampling.
 \end{panel}
 \vfill
-\begin{panel}{1\enspace\textperiodcentered\enspace SFT works; scope-aware leads on test}
+\begin{panel}{1\enspace\textperiodcentered\enspace SFT improves both memory formats}
 \centering\includegraphics[width=0.9\linewidth]{figures/poster_main_results.pdf}\par\medskip
+{\smallsize\textcolor{muted}{Test QA accuracy. Blue: CRUD. Orange: scope-aware. Differences are computed
+before rounding.}\par}\medskip
 \raggedright
-\begin{itemize}
-\item \textbf{H2 holds}: SFT beats prompting by \textbf{21--30 points} in both formats.
-\item \textbf{H1 holds on test}: 86.1\% vs.\ 83.3\%, \textbf{+2.7} \ci{+0.9}{+4.5}.
-\item With \textbf{gold memory} the gap is the same, +2.7 \ci{+1.2}{+4.2}: the lead arises when the
-memory is \emph{read}.
-\end{itemize}
+SFT improves test QA by \textbf{21 to 30 percentage points} over prompting across the two formats.\par\medskip
+Scope-aware memory reaches \textbf{86.1\%}, compared with \textbf{83.3\%} for CRUD: a gain of
+\textbf{2.7 points}, with a 95\% interval of \textbf{\ci{0.9}{4.5}}.
 \end{panel}
 \end{minipage}\hfill
 % ------------------------------------------------------------------------------------------- column 3
@@ -268,15 +265,14 @@ record updated.
 \end{panel}
 \vfill
 \begin{panel}[colback=soft]{Takeaways}
-\begin{enumerate}
-\item \textbf{Train the memory manager}: SFT, not prompting, makes both formats work (+21--30 points).
-\item \textbf{Explicit scope helps the reader more than the writer}; there is no consistent writing advantage.
-\item \textbf{Compare memory designs with writing and reading separated}, across evaluation sets and readers.
-\item The structure costs about \textbf{55\% more tokens} per test run.
-\end{enumerate}
+\begin{itemize}
+\item SFT substantially improves preference QA for both memory formats.
+\item Explicit scope gives a test-set gain that is largely explained by memory display.
+\item Evaluate memory updates separately from the reader's answers when comparing memory systems.
+\end{itemize}
 \smallskip
-{\smallsize\textcolor{muted}{\textbf{Limits and next steps}: synthetic, short English conversations; Qwen3
-models only. Next: an external benchmark, longer real conversations, one shared display for both formats.\\
+{\smallsize\textcolor{muted}{\emph{This study uses short synthetic English timelines, and results vary across
+evaluation sets. Next steps include external benchmarks and longer real conversations.}\\
 Code and results: github.com/kldxbjz/scope-aware-memory-revision}\par}
 \end{panel}
 \end{minipage}
