@@ -80,8 +80,8 @@
 \vspace{0.32in}
 \begin{tcolorbox}[colback=soft, colframe=ink, boxrule=0pt, leftrule=16pt, arc=0pt,
   left=36pt, right=40pt, top=16pt, bottom=16pt]
-{\fontsize{37}{46}\selectfont\textbf{Main finding.} Scope-aware memory improves test QA by 2.7 percentage points.
-Display controls show that memory presentation largely explains the gain.\par}
+{\fontsize{37}{46}\selectfont\textbf{Main finding.} Scope-aware memory improves test QA accuracy by 2.7 percentage points over CRUD.
+\textbf{Display controls:} memory presentation largely explains the gain.\par}
 \end{tcolorbox}
 \end{minipage}}
 \setlength{\colh}{\dimexpr\textheight-\ht\headbox-\dp\headbox-0.32in-2pt\relax}
@@ -92,14 +92,14 @@ Display controls show that memory presentation largely explains the gain.\par}
 % ------------------------------------------------------------------------------------------- column 1
 \begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
 \begin{panel}{The problem}
-Assistants that talk with a user over weeks keep the user's preferences in an external memory, which a memory
-manager edits after every conversation. Preferences often change only for some situations or periods:
+AI assistants store user preferences across conversations in external memory. A memory manager updates these
+records after each conversation. Some preference changes apply only in specific situations or for a limited time:
 \begin{itemize}
 \item \emph{``I usually take an aisle seat, but a window seat on scenic journeys.''}
 \item \emph{``For the next two weeks I want tea at work.''}
 \end{itemize}
-The memory must keep the general preference, add the exception, and later revise or retire it. An exception
-applied at the wrong time gives a wrong personalized answer.
+The memory must keep the general preference, add the exception, and later revise or retire it. Applying an
+exception outside its intended scope can lead to an incorrect answer.
 \begin{itemize}[leftmargin=1.45em, labelsep=0.4em]
 \item[\sq{crud}] \textbf{CRUD memory}: free-text sentences; the reader must infer when each applies.
 \item[\sq{scope}] \textbf{Scope-aware memory}: stores the value, situation, validity period, and links
@@ -160,8 +160,8 @@ types: general update, scoped exception, exception revision, exception retiremen
 2,027 on test.
 \item \textbf{Challenge set}: 24 harder episodes (dense, shared, confusable, chained, temporal, distractor),
 567 questions.
-\item Checks: shortcut classifiers reach only 28.9\% and 29.6\% (six classes); a label audit agrees on 58 of
-60 events ($\kappa = 0.96$).
+\item Checks: shortcut classifiers reach only 28.9\% and 29.6\% accuracy (six classes); label audit: agreement
+on 58 of 60 events ($\kappa = 0.96$).
 \end{itemize}
 \end{panel}
 \end{minipage}\hfill
@@ -184,36 +184,35 @@ types: general update, scoped exception, exception revision, exception retiremen
 \end{itemize}
 \end{panel}
 \vfill
-\begin{panel}{1\enspace\textperiodcentered\enspace SFT improves both memory formats}
+\begin{panel}{1\enspace\textperiodcentered\enspace SFT vs. Prompting}
 \centering\includegraphics[width=0.9\linewidth]{figures/poster_main_results.pdf}\par\medskip
 {\smallsize\textcolor{muted}{\emph{Error bars show 95\% episode-bootstrap CIs. Differences use unrounded
 scores.}}\par}\medskip
 \raggedright
 \begin{itemize}
-\item \textbf{Both memory formats benefit from SFT.} Compared with zero-shot and six-shot prompting,
-SFT improves test QA by \textbf{21--30~pp}. SFT scores are averaged over \textbf{3 training seeds}.
-\item \textbf{Scope-aware memory leads on test.} With the same frozen Answer Agent, scope-aware memory
-reaches \textbf{86.1\%}, compared with \textbf{83.3\%} for CRUD. The difference is \textbf{+2.7~pp},
-with a \textbf{95\% CI of [0.9, 4.5]}.
+\item \textbf{SFT vs. prompting:} \textbf{+21--30~pp} in test QA accuracy for both memory formats, compared
+with zero-shot and six-shot prompting. SFT scores averaged over \textbf{3 training seeds}.
+\item \textbf{Test QA:} With the same frozen Answer Agent, scope-aware memory reaches \textbf{86.1\%}
+accuracy vs. \textbf{83.3\%} for CRUD (\textbf{+2.7~pp}; \textbf{95\% CI [0.9, 4.5]}).
 \end{itemize}
 \end{panel}
 \end{minipage}\hfill
 % ------------------------------------------------------------------------------------------- column 3
 \begin{minipage}[t][\colh][s]{\colw}\vspace{0pt}
-\begin{panel}{2\enspace\textperiodcentered\enspace Explicit scope helps reading}
+\begin{panel}{2\enspace\textperiodcentered\enspace Effect of Memory Display}
 \centering\includegraphics[width=0.74\linewidth]{figures/poster_readtime.pdf}\par\medskip
 \raggedright
 \textbf{(a) Memory vs. raw history (SFT memories)}\par\smallskip
 QA accuracy is \textbf{83.3\% with CRUD memory} and \textbf{86.1\% with scope-aware memory}, versus
 \textbf{58.2\% with raw history} (\textbf{+25--28~pp}).\par\medskip
 \textbf{(b) Same memory, different displays (SFT)}\par\smallskip
-The same saved scope-aware memories score \textbf{86.1\% in the original display} and
-\textbf{82.8\% as CRUD sentences}: a \textbf{+3.2~pp display benefit [1.9, 4.5]}.\par\medskip
+QA accuracy with the same saved scope-aware memories: \textbf{86.1\% as structured records} vs.
+\textbf{82.8\% as CRUD sentences} (\textbf{+3.2~pp}; \textbf{95\% CI [1.9, 4.5]}).\par\medskip
 {\smallsize\textcolor{muted}{\emph{Post-hoc diagnostics on test. Numbers refer to the 4B reader; history is
 untruncated.}}\par}
 \end{panel}
 \vfill
-\begin{panel}{3\enspace\textperiodcentered\enspace Gains with a larger reader}
+\begin{panel}{3\enspace\textperiodcentered\enspace Evaluation with a Larger Answer Agent}
 We repeated the reading experiments with \textbf{Qwen3-30B-A3B-Instruct-2507}, keeping the saved memories
 fixed.\par\medskip
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
@@ -228,25 +227,25 @@ Structured vs.\ sentence display & \textbf{+3.2~pp} & \textbf{+3.6~pp}\\
 \end{panel}
 \vfill
 \begin{panel}{Error analysis}
-80 wrong answers (40 per format, SFT seed 0): \textbf{30 of 40} in each format are \textbf{reading} errors.
+80 incorrect answers (40 per format, SFT seed 0): \textbf{30 of 40} in each format are \textbf{reading} errors.
 \begin{itemize}
-\item \textbf{Dates}: a rule applied outside its stored window.
-\item \textbf{Situation}: a situation's rule applied to an ordinary occasion.
-\item \textbf{Wording}: the same situation in other words not matched.
-\item \textbf{Writing} (7 scope-aware, 8 CRUD): a one-time choice stored as a lasting rule; the wrong
+\item \textbf{Dates}: a preference applied outside its validity period.
+\item \textbf{Situation}: a scoped exception applied to an ordinary occasion.
+\item \textbf{Wording}: failure to match different descriptions of the same situation.
+\item \textbf{Writing} (7 scope-aware, 8 CRUD): a one-time choice stored as a persistent preference; the wrong
 record updated.
 \end{itemize}
 \end{panel}
 \vfill
 \begin{panel}[colback=soft]{Takeaways}
 \begin{itemize}
-\item SFT substantially improves preference QA for both memory formats.
-\item Explicit scope gives a test-set gain that is largely explained by memory display.
-\item Evaluate memory updates separately from the reader's answers when comparing memory systems.
+\item SFT improves preference QA accuracy for both memory formats.
+\item Scope-aware memory improves test QA accuracy over CRUD; memory display accounts for much of the observed gain.
+\item Memory writing and reading should be evaluated separately, as errors can occur at either stage.
 \end{itemize}
 \smallskip
 {\smallsize\textcolor{muted}{\emph{This study uses short synthetic English timelines, and results vary across
-evaluation sets. Next steps include external benchmarks and longer real conversations.}\\
+evaluation sets.} \textbf{Future work:} \emph{external benchmarks and longer real-world conversations.}\\
 Code and results: github.com/kldxbjz/scope-aware-memory-revision}\par}
 \end{panel}
 \end{minipage}
