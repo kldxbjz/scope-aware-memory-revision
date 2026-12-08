@@ -101,7 +101,7 @@ def main_results():
     data=load('results/test_p12/report.json')
     fig,ax=plt.subplots(figsize=(3.25,2.35))
     fig.subplots_adjust(left=.28,right=.98,top=.84,bottom=.22)
-    rows=[('noop','Initial only'),('zero_shot','Zero-shot'),('six_shot','Six-shot'),('sft','SFT'),('gold','Gold memory')]
+    rows=[('noop','Initial only'),('zero_shot','Instruction-only'),('six_shot','Instruction + 6 demos'),('sft','SFT'),('gold','Gold memory')]
     chart_axes(ax,[label for _,label in rows],(40,100))
     for i,(cond,_) in enumerate(rows):
         for arm,dy,c,m in [('crud',-.14,BLUE,'o'),('scope',.14,ORANGE,'s')]:

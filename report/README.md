@@ -1,9 +1,9 @@
 # Project report
 
-Revised on 2026-11-28. The report includes the saved experiment results and the completed 80-case error analysis.
+Revised on 2026-12-07. The report includes the saved experiment results and the completed 80-case error analysis.
 
 - `main.tex`: English LaTeX source.
-- `main.pdf`: PDF built from the current source (13 pages, including references and appendices).
+- `main.pdf`: PDF built from the current source (14 pages, including references and appendices).
 - `custom.bib`: bibliography.
 - `figures/`: report figures; generation scripts are in `figures_src/` in the repository.
 

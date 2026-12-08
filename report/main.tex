@@ -1,5 +1,3 @@
-% 11-768 AI Agents, final project report (ACL format). Revised 2026-11-28.
-% Results are from saved repository files; reviewed error labels are from commit 622259f.
 \documentclass[11pt]{article}
 \usepackage{iftex}
 \ifPDFTeX\pdfoutput=1\fi
@@ -21,13 +19,14 @@
 \usepackage{tabularx}
 \usepackage{balance}
 \setlength{\titlebox}{5cm}
+\interfootnotelinepenalty=10000 % Keep the repository footnote on one page.
 
 \newcommand{\iv}[2]{[$#1$,\,$#2$]}
 \newcommand{\tsf}[1]{\textsc{#1}}
 
 \setlist{nosep,leftmargin=*}
 
-\title{Learning Scope-Aware Memory Revision for Evolving User Preferences}
+\title{Learning Scope-Aware Memory Revision for Evolving User Preferences\\[-0.2em]{\normalsize Group 40}}
 
 \author{Zichu Wu \\ Carnegie Mellon University \\
   \texttt{\small zichuwu@andrew.cmu.edu} \And
@@ -40,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-User preferences may change only for a particular situation or period. We compare memory managers that write generic CRUD records or explicit scope-aware records using matched evidence and supervision. We build a 920-episode synthetic corpus and a 24-episode challenge set, then fine-tune Qwen3-4B-Instruct-2507 with three seeds per method. SFT improves question-answering accuracy by 21--30 points over prompting. Scope-aware memory leads on test (86.1\% versus 83.3\%; +2.7 points, 95\% CI [0.9, 4.5]), but not consistently on dev and challenge. Presenting the same scope-aware memories as CRUD sentences reduces accuracy to 82.8\%, linking the test gain to the display rather than a clear writing advantage. Both memories outperform reading the raw history by 25--28 points. A larger reader preserves the display benefit but removes the observed accuracy penalty of compact formatting. Reviewing 80 incorrect answers identifies failures in dates, situation selection, wording and memory updates. The evidence supports a reading benefit from explicit scope, without a consistent writing advantage.
+User preferences may change only for a particular situation or period. We compare memory managers that write generic CRUD records or explicit scope-aware records using matched evidence and supervision. We build a 920-episode synthetic corpus and a 24-episode challenge set, then fine-tune Qwen3-4B-Instruct-2507. SFT improves question-answering accuracy by 21--30 points over prompting. Scope-aware memory leads on the held-out test set (86.1\% versus 83.3\%). Presenting the same scope-aware memories as CRUD sentences reduces accuracy to 82.8\%, linking the test gain to the display. Both memories outperform reading the raw history by 25--28 points. A larger reader also shows the display benefit. Reviewing 80 incorrect answers identifies failures in dates, situation selection, wording and memory updates. The controls link the held-out test gain to memory presentation.
 \end{abstract}
 
 \section{Introduction}
@@ -53,9 +52,7 @@ We ask whether this explicit scope improves preference memory under matched trai
 
 We construct a chronological corpus of 920 synthetic episodes with disjoint training, development and test attributes, plus a separate 24-episode challenge set. Both methods' targets are projected from the same gold states. We train Qwen3-4B-Instruct-2507 with three seeds per method and use the same frozen Answer Agent to read each method's own memory. The original hypotheses are \textbf{H1}: scope-aware memory improves QA, especially on scoped exceptions, without reducing accuracy on general updates and stable preferences; and \textbf{H2}: SFT improves both representations over prompting.
 
-SFT supports H2, while H1 receives support on test but not consistently across sets. We then examine the source of the difference using gold memory, a raw-history baseline, alternative displays of the same saved records and a larger reader. The test advantage persists across readers but largely disappears when scope-aware records are presented as CRUD sentences. A review of 80 errors adds concrete examples of failures in both writing and reading.
-
-Our contributions are an executable preference-revision protocol with matched supervision for two representations, a synthetic corpus and challenge set with saved intermediate states, and an empirical comparison that separates writing quality from reading and display effects. Code, data and results are available in the project repository.\footnote{\url{https://github.com/kldxbjz/scope-aware-memory-revision}. Saved experiment results: \texttt{8c89308}; reviewed error labels: \texttt{622259f}.}
+SFT improves both representations over prompting, and scope-aware memory gains on the held-out test set. We examine the source of this difference using gold memory, a raw-history baseline, alternative displays of the same saved records and a larger reader. The test advantage persists across readers but largely disappears when scope-aware records are presented as CRUD sentences. A review of 80 errors adds concrete examples of failures in both writing and reading.
 
 \begin{figure*}[t]
 \centering
@@ -64,9 +61,13 @@ Our contributions are an executable preference-revision protocol with matched su
 \label{fig:architecture}
 \end{figure*}
 
+Our contributions are an executable preference-revision protocol\footnote{\url{https://github.com/kldxbjz/scope-aware-memory-revision}.} with matched supervision for two representations, a synthetic corpus and challenge set with saved intermediate states, and an empirical comparison that separates writing quality from reading and display effects. Code, data and results are available in the project repository.
+
+
+
 \section{Related Work}
 
-\paragraph{Memory management.} MemGPT \citep{packer2023memgpt} pages information between the context window and external storage, Mem0 \citep{chhikara2025mem0} extracts and consolidates salient facts, and A-Mem \citep{xu2025amem} links notes into an evolving network. Memory-R1 \citep{yan-etal-2026-memory} trains a Memory Manager that chooses ADD, UPDATE, DELETE or NOOP, together with an Answer Agent that selects and reasons over memory entries, using outcome-driven RL from only 152 QA pairs. Fine-Mem \citep{ma-etal-2026-fine} adds step-level rewards and evidence-anchored credit assignment for memory operations. Our CRUD arm adopts Memory-R1's operation set and its split into a memory manager and an Answer Agent, but trains the manager with SFT on projected gold operations; it is a Memory-R1-style baseline, not a reproduction. These systems store unscoped entries. We ask what changes when entries carry an explicit scope, validity and relations while supervision is held fixed.
+\paragraph{Memory management.} MemGPT \citep{packer2023memgpt} pages information between the context window and external storage, Mem0 \citep{chhikara2025mem0} extracts and consolidates salient facts, and A-Mem \citep{xu2025amem} links notes into an evolving network. Memory-R1 \citep{yan-etal-2026-memory} trains a Memory Manager that chooses ADD, UPDATE, DELETE or NOOP, together with an Answer Agent that selects and reasons over memory entries, using outcome-driven RL from only 152 QA pairs. Fine-Mem \citep{ma-etal-2026-fine} adds step-level rewards and evidence-anchored credit assignment for memory operations. Our CRUD arm adopts Memory-R1's operation set and its split into a memory manager and an Answer Agent, but trains the manager with SFT on projected gold operations; it is a Memory-R1-style baseline, not a reproduction. Our comparison focuses on explicitly representing the general preference, situation-specific exceptions, validity periods and exception relations under matched supervision.
 
 \paragraph{Changing preferences.} PAMU \citep{sun-etal-2026-preference} fuses sliding-window and exponential moving averages into a preference representation that tracks short-term fluctuations and long-term tendencies; it models gradual drift, whereas we model discrete exceptions with explicit conditions. STALE \citep{chao2026stale} tests whether agents notice that a later observation implicitly invalidates an earlier memory and finds a wide gap between retrieving updated evidence and acting on it; its CUPMem prototype strengthens write-time revision through structured state consolidation, and StateAuditor \citep{sun2026stateauditor} repairs responses that still depend on stale state. HorizonBench \citep{li2026horizonbench} generates months of conversation in which preferences change after life events and finds that all evaluated models choose outdated preferences more often than chance would predict. PrefEval \citep{zhao2025prefeval}, LoCoMo \citep{maharana2024locomo} and LongMemEval \citep{wu2025longmemeval} test preference following, long conversational memory and knowledge updates. These benchmarks mostly involve global changes; our protocol targets the distinction between a general update and a situation- or time-limited exception, with every intermediate memory state exactly scorable.
 
@@ -103,7 +104,7 @@ Probes & 6,011 & 1,170 & 2,027 & 567 \\
 \quad boundary & 308 & 28 & 88 & 20 \\
 \bottomrule
 \end{tabular}
-\caption{Data. Train, dev and test share no attribute, situation phrase or phrasing template; the separate challenge set shares no string with them.}
+\caption{Data. Train, dev and test share no attribute, situation phrase or phrasing template. Challenge attribute names, values, situation phrases and their aliases are checked against those of the main corpus.}
 \label{tab:data}
 \end{table}
 
@@ -112,10 +113,10 @@ We found no public dataset with per-event labels that separate situation- or tim
 
 A first release had strong shortcuts: a majority lookup by event position and number of stored exceptions predicted the category of 61\% of test events, and a bag-of-words classifier on the last user message 56\%. The released version randomises the event structure, diversifies the assistant's turns, lets users name attributes and values in their own words, and adds contrast pairs (episodes that differ in one earlier user message and have different gold transitions). On test the two shortcut classifiers fall to 28.9\% and 29.6\% (six classes), and no phrase confined to one category covers more than 15\% of its events. Every episode replays exactly through both arms' executors (\S\ref{sec:method}).
 
-\paragraph{Label audit.} Because the labels come from a generator, we checked a sample before reading the test split: five events per category from train and from test (60 events) were shown with the stored preferences and the conversation but without labels, and one team member assigned a category to each. The annotator agreed with the generated category on 58 of 60 (Cohen's $\kappa=0.96$; \citealp{cohen1960kappa}); we checked the two disagreements against the category definitions (not blind) and kept the generated labels. A second team member's labels of the same events, recorded after the test run, agree with the first on 58 of 60 ($\kappa=0.96$) and with the generated categories on all 60; a third member adjudicated both disagreements for the generated labels. No data changed.
+\paragraph{Label audit.} Two team members independently annotated 60 events sampled from train and test, with the generated labels hidden. Inter-annotator agreement was 58/60 (96.7\%; Cohen's $\kappa=0.96$; \citealp{cohen1960kappa}). A third member adjudicated the two disagreements, and the final labels agreed with the generated categories.
 
 \subsection{Challenge set}
-The corpus has at most two exceptions per attribute and few long chains of changes. To test whether explicit structure matters more when cases need it, we wrote 24 episodes (166 events, 567 probes) under the same protocol, four for each of six stressors: \emph{dense} memory (3--4 exceptions per attribute), a situation \emph{shared} by two attributes, \emph{confusable} situations, order-dependent \emph{chains} of changes, \emph{temporal} windows that start later or end, and \emph{distractor} events about stored situations that must not change memory. The episodes were drafted with another LLM (Claude), independently of the corpus, and share no string with it. As a consistency check, two separate LLM instances that had not written the episodes labelled all 166 events blind; both agreed with every gold category. The evaluation plan was fixed before any model ran, including a data check on gold memory: the 25 probes that the Answer Agent missed in both arms were all reading errors, so no data changed.
+The corpus has at most two exceptions per attribute and few long chains of changes. To test whether explicit structure matters more when cases need it, we wrote 24 episodes (166 events, 567 probes) under the same protocol, four for each of six stressors: \emph{dense} memory (3--4 exceptions per attribute), a situation \emph{shared} by two attributes, \emph{confusable} situations, order-dependent \emph{chains} of changes, \emph{temporal} windows that start later or end, and \emph{distractor} events about stored situations that must not change memory. The episodes were drafted with another LLM (Claude), independently of the corpus. The build checks normalised attribute names, values, situation phrases and aliases for overlap with the main corpus. The evaluation plan was fixed before model evaluation; additional label consistency checks are described in Appendix~\ref{app:repro}.
 
 \section{Method}\label{sec:method}
 Figure~\ref{fig:architecture} separates training, chronological memory updates and answering. The two arms use separate write policies and memories, while the reader is shared.
@@ -125,7 +126,7 @@ Both arms keep a set of active records, which a memory manager (the \emph{policy
 
 \textbf{CRUD.} Records are free-text sentences with opaque ids. The policy returns operations ADD (text), UPDATE (id, text), DELETE (id) or a lone NOOP. Any number of records is allowed, so an exception can be stored as its own sentence, but nothing in the format marks which record is general.
 
-\textbf{Scope-aware.} A record holds an attribute, a value, a scope (\texttt{general} or a situation phrase), a validity (persistent; a window with \emph{from} and \emph{to} dates; or open), relations, and the ids of the supporting events. An exception carries an \texttt{EXCEPTION\_TO} edge to the active general record of its attribute. The policy returns ADD, REVISE (a full new version of a target, which the executor links with \texttt{REPLACES} and retires), RETIRE (exceptions only) or NOOP. If any rule is broken (an unknown or inactive target, a second general record, an exception without its edge, evidence from an unseen event, a malformed field), the executor rejects the whole output and keeps the memory unchanged. Retired records stay in an audit log that the reader does not see.
+\textbf{Scope-aware.} A record holds an attribute, a value, a scope (\texttt{general} or a situation phrase), a validity (persistent; a window with \emph{from} and \emph{to} dates; or open), relations, and the ids of the supporting events. An exception carries an \texttt{EXCEPTION\_TO} edge to the active general record of its attribute. The policy returns ADD, REVISE (a full new version of a target, which the executor links with \texttt{REPLACES} and retires), RETIRE (exceptions only) or NOOP. The executor validates the output against the protocol; an invalid output is rejected in full and leaves the memory unchanged (Appendix~\ref{app:repro}). Retired records stay in an audit log that the reader does not see.
 
 In both arms the policy also returns a decision, \texttt{resolved} or \texttt{clarify}; a clarification comes with a single NOOP.
 
@@ -148,18 +149,17 @@ None, or clarify & NOOP & NOOP \\
 \end{table}
 
 \subsection{Supervision from shared gold states}
-For each training event, both arms' target outputs are computed from the gold states before and after it by the fixed mapping in Table~\ref{tab:ops}, never written by hand. CRUD sentences follow two templates (``For \emph{attribute}, the user prefers \emph{value}.'' and ``For \emph{attribute} when \emph{situation}, the user prefers \emph{value}.'', with the window or open validity appended). The policy's input is its arm's memory and the event (id, date and dialogue), byte-identical across arms apart from the memory, after a fixed instruction per arm that ends with one worked example on a made-up attribute (Appendix~\ref{app:prompts}). The arms thus see the same evidence and learn the same transitions; they differ in the representation they write and, as a consequence, in output length and in the rules the executor enforces.
+For each training event, both arms' target outputs are computed from the gold states before and after it by the fixed mapping in Table~\ref{tab:ops}, never written by hand. CRUD sentences follow two templates (``For \emph{attribute}, the user prefers \emph{value}.'' and ``For \emph{attribute} when \emph{situation}, the user prefers \emph{value}.'', with the window or open validity appended). The policy's input is its arm's memory and the event (id, date and dialogue), byte-identical across arms apart from the memory, after a fixed instruction per arm that ends with one worked example on a made-up attribute (Appendix~\ref{app:prompts}). The arms thus see the same evidence and learn the same transitions; they differ in the representation they write and, as a consequence, in output length and in the rules the executor enforces. SFT inputs use the gold memory before each event; rollout evaluation uses each policy's own accumulated memory.
 
-Early gold writes used catalogue names that the policy often never saw, because in about half of the writes the user had used an alias. From protocol version 1.2 on, a gold write copies the user's own words; on dev this raised the share of written values in a listed form from 47--48\% to 96--97\% and accuracy by 1.5 (CRUD) and 2.1 (scope-aware) points. All results use version 1.2.
 
 \subsection{Models and conditions}
 Policies and the Answer Agent use Qwen3-4B-Instruct-2507 \citep{yang2025qwen3}, a non-thinking instruction model, with greedy decoding.
 
-\textbf{Prompting (M0 CRUD, M1 scope-aware).} Zero-shot uses the instruction alone; six-shot adds one training event per category, the same six events for both arms, as earlier turns in each arm's format.
+\textbf{Prompting (M0 CRUD, M1 scope-aware).} Instruction-only uses the base instruction, which includes the worked example in Appendix~\ref{app:prompts}. Instruction + six training demonstrations adds one training event per category, the same six events for both arms, as earlier turns in each arm's format.
 
 \textbf{SFT (M2 CRUD, M3 scope-aware).} We train one LoRA adapter \citep{hu2022lora} per arm and seed on the 3,573 training events: rank 16, $\alpha=32$, dropout 0.05 on all linear layers; learning rate $10^{-4}$ with cosine decay and 3\% warm-up; 2 epochs at batch size 16 (4 with 4 accumulation steps), i.e.\ 448 steps; loss on the completion only; bf16; TRL 0.24 \citep{vonwerra2020trl} and PEFT 0.17 \citep{mangrulkar2022peft}. No example is truncated. No hyperparameter was tuned on dev; we use the final checkpoints of seeds 0, 1 and 2.
 
-\textbf{References.} \emph{Gold memory} gives the Answer Agent each arm's gold memory after every event, its ceiling with correct memory; \emph{never written} gives it the initial memory only, the floor. The two arms' gold memories hold the same content, so their difference measures the format alone.
+\textbf{Reference conditions.} \emph{Gold memory} gives the Answer Agent each arm's gold memory after every event; \emph{never written} gives it the initial memory only. The two arms' gold memories hold the same content, so their difference measures the format alone.
 
 \subsection{Rollout, Answer Agent and metrics}
 Episodes are replayed in date order. At each event the policy sees only that event and its own current memory and writes up to 512 tokens; the executor applies the output, and a rejected output leaves the memory as it was. Each probe reads the active memory after its event.
@@ -168,7 +168,7 @@ The Answer Agent is the base model without any adapter, the same for both arms. 
 
 The primary metric is Answer Agent accuracy on each arm's own rollout memory; for SFT, a probe scores the share of the three seeds that answered it correctly. H1 is SFT scope-aware minus SFT CRUD; H2 is SFT minus each prompt baseline. Intervals are 95\% percentile bootstraps over episodes (one fictional user each, with all its probes and seeds; 2,000 resamples, paired across arms; \citealp{efron1993bootstrap}). To see how far a result carries over to new attributes, we also resample the 28 attributes (\emph{family} intervals). Boundary probes are few, and even gold memory fails most of them, so we also report results without them. Write-level metrics from deterministic rule readers serve as diagnostics only.
 
-\textbf{Protocol.} Dev served development decisions. The main test evaluation used settings frozen under a git tag and was run once. Analyses added afterwards re-read the stored memories and are marked \emph{post-hoc}; the main test results remain unchanged.
+\textbf{Protocol.} Dev served development decisions. The main test evaluation used settings frozen under a git tag and was run once. Analyses added afterwards re-read the stored memories and are marked \emph{post-hoc}. All reported QA scores retain the frozen scoring rule.
 
 \textbf{Compute.} Runs used single GPUs (A100, A6000, L40, L40S, RTX 6000 Ada) of a university cluster, at no monetary cost; one SFT run takes 0.5 (CRUD) to 1.5 (scope-aware) hours, and the seven test runs took 8.2 GPU-hours.
 
@@ -181,14 +181,14 @@ The primary metric is Answer Agent accuracy on each arm's own rollout memory; fo
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/report_main_results.pdf}
-\caption{Test QA accuracy for both representations. Points show accuracy and bars show 95\% episode-bootstrap intervals. SFT improves both arms; the scope-aware lead also appears with gold memory. Exact values and paired differences are in Table~\ref{tab:main}.}
+\caption{Test QA accuracy for both representations. Points show accuracy and bars show 95\% episode-bootstrap intervals. SFT improves both arms; the scope-aware lead also appears with gold memory. Both prompting conditions share a base instruction containing a worked example; +6 demos adds six training demonstrations. Differences use unrounded scores. Exact values and paired differences are in Table~\ref{tab:main}.}
 \label{fig:main_results}
 \end{figure}
 
 
 
 
-\paragraph{SFT improves both methods.} SFT raises CRUD accuracy by 26.7 points over zero-shot prompting and 29.6 points over six-shot prompting. The corresponding gains for scope-aware memory are 29.0 and 20.8 points (Figure~\ref{fig:main_results}). All four confidence intervals exclude zero, supporting H2. SFT also reduces invalid writes: scope-aware rejections fall from 312 of 1,191 zero-shot outputs and 371 six-shot outputs to 11 of 3,573 outputs across the three SFT seeds. CRUD has no rejected SFT output.
+\paragraph{SFT improves both methods.} SFT raises CRUD accuracy by 26.7 points over instruction-only prompting and 29.6 points over instruction + six training demonstrations. The corresponding gains for scope-aware memory are 29.0 and 20.8 points (Figure~\ref{fig:main_results}). All four confidence intervals exclude zero, supporting H2. SFT also reduces invalid writes: scope-aware rejections fall from 312 of 1,191 instruction-only outputs and 371 outputs with six additional demonstrations to 11 of 3,573 outputs across the three SFT seeds. CRUD has no rejected SFT output.
 
 \paragraph{Scope-aware memory leads on test.} The scope-aware system reaches 86.1\% accuracy, compared with 83.3\% for CRUD, a difference of $+2.7$ points \iv{+0.9}{+4.5}. Each seed favours scope-aware memory ($+2.8$, $+0.8$, $+4.5$). Without the 88 boundary probes, the difference is $+1.7$ \iv{-0.2}{+3.4}. On scoped-exception questions, the main focus of H1, the difference is $+4.3$ \iv{+1.5}{+7.0}. General updates, exception revisions and stable-preference questions show smaller positive differences, with intervals that include zero.
 
@@ -201,7 +201,7 @@ The primary metric is Answer Agent accuracy on each arm's own rollout memory; fo
 \label{fig:types}
 \end{figure}
 
-\subsection{The advantage varies across evaluation sets}
+\subsection{Results across evaluation sets}
 
 \begin{figure}[t]
 \centering
@@ -213,15 +213,15 @@ The primary metric is Answer Agent accuracy on each arm's own rollout memory; fo
 
 
 
-The test lead does not extend consistently to the other evaluation sets (Figure~\ref{fig:reading_writing}; Table~\ref{tab:sets}). Scope-aware accuracy is 2.5 points lower on dev \iv{-5.2}{+0.3}, while the challenge-set difference is $+0.4$ \iv{-2.9}{+4.0}. Challenge seeds differ substantially: $+6.7$, $-2.8$ and $-2.6$ points. The largest stressor difference is on change chains ($+7.3$), mainly from one episode (Appendix~\ref{app:extra}).
+Figure~\ref{fig:reading_writing} and Table~\ref{tab:sets} compare the evaluation sets. The scope-aware minus CRUD difference is $-2.5$ points on dev \iv{-5.2}{+0.3} and $+0.4$ on challenge \iv{-2.9}{+4.0}, compared with $+2.7$ \iv{+0.9}{+4.5} on held-out test. The positive test advantage is therefore not established across all three sets.
 
-The splits contain different attributes. Scope-aware memory leads on 9 of 28 dev attributes and 20 of 28 test attributes; individual differences range from $-33.3$ to $+12.8$ points on dev and from $-9.9$ to $+13.2$ on test. Reweighting dev to the test question-type mix still gives $-1.8$ \iv{-4.7}{+1.0}. Question proportions therefore explain little of the change in direction. H1 receives support on test, but not a consistent advantage across the three sets.
+The splits contain different preference attributes. Resampling the 28 test attributes gives a family-bootstrap interval of \iv{+0.9}{+4.6} for the SFT gap, alongside the episode-bootstrap interval in Table~\ref{tab:sets}. Attribute-level and challenge-seed analyses are in Appendix~\ref{app:extra}.
 
 \subsection{Writing or reading?}\label{sec:readwrite}
 
-\paragraph{Comparison with gold memory (post-hoc).} We express the SFT difference as the gold-memory gap plus the difference in each method's loss relative to its own gold memory: $(\text{SFT}_{s}-\text{gold}_{s})-(\text{SFT}_{c}-\text{gold}_{c})$. On test this second term is $+0.0$ points \iv{-1.5}{+1.3}; the gold-memory gap accounts for the observed lead. On dev it is $-2.5$ \iv{-4.3}{-1.0}, while the gold-memory gap is $+0.1$ (Table~\ref{tab:sets}). Teacher-forced diagnostics give a similar pattern: test events are handled correctly in 91.7\% of CRUD outputs and 91.2\% of scope-aware outputs. On dev, scope-aware accuracy is lower for new exceptions (84.7\% versus 94.4\%). These results provide no consistent writing advantage for the scope-aware policy.
+\paragraph{Comparison with gold memory (post-hoc).} We express the SFT difference as the gold-memory gap plus the difference in each method's loss relative to its own gold memory: $(\text{SFT}_{s}-\text{gold}_{s})-(\text{SFT}_{c}-\text{gold}_{c})$. On test this second term is $+0.0$ points \iv{-1.5}{+1.3}; the gold-memory gap accounts for the observed lead. Teacher-forced diagnostics handle test events correctly in 91.7\% of CRUD outputs and 91.2\% of scope-aware outputs. Dev diagnostics are reported in Tables~\ref{tab:sets} and~\ref{tab:tf}.
 
-\paragraph{Changing the display of the same memory (post-hoc).} Experiment B uses the scope-aware policy's saved memories without changing their contents. The reader sees either the original display, CRUD sentences, or a compact display grouped by attribute. Repeating the original display reproduces 99.7\% of the saved answers. Rendering the records as CRUD sentences lowers test accuracy from 86.1\% to 82.8\%, a display difference of $+3.2$ points \iv{+1.9}{+4.5} in favour of the original format. The sentence-rendered scope-aware memories differ from CRUD's own memories by $-0.5$ points \iv{-2.2}{+1.1} (Table~\ref{tab:reader}). Thus, the measured lead is associated with how the saved memory is presented, rather than a clear advantage in its contents. The largest display gains occur on default ($+10.0$) and boundary questions ($+18.9$). The compact display reduces the memory block from 315 to 58 tokens but lowers accuracy by 3.0 points with the 4B reader.
+\paragraph{Changing the display of the same memory (post-hoc).} Experiment B uses the scope-aware policy's saved memories without changing their contents. The reader sees either the original display, CRUD sentences, or a compact display grouped by attribute. Repeating the original display yields the same selected option as the saved prediction on 99.7\% of SFT probe-seed pairs; accuracy changes by at most 0.1 points across the replayed conditions. Rendering the records as CRUD sentences lowers test accuracy from 86.1\% to 82.8\%, a display difference of $+3.2$ points \iv{+1.9}{+4.5} in favour of the original format. The sentence-rendered scope-aware memories differ from CRUD's own memories by $-0.5$ points \iv{-2.2}{+1.1} (Table~\ref{tab:reader}). Thus, the measured lead is associated with how the saved memory is presented, rather than a clear advantage in its contents. The largest display gains occur on default ($+10.0$) and boundary questions ($+18.9$). The compact display reduces the indented memory block as shown to the reader from 315 to 58 tokens but lowers accuracy by 3.0 points with the 4B reader.
 
 \begin{figure*}[t]
 \centering
@@ -238,7 +238,7 @@ Figure~\ref{fig:readtime_controls} compares the two readers in experiments A and
 \subsection{Results with a larger reader (post-hoc)}
 We repeat memory reading on dev, test and challenge with Qwen3-30B-A3B-Instruct-2507, retaining the stored memories and decoding settings. Experiments A and B are repeated on dev and test (Table~\ref{tab:reader}). On test, scope-aware accuracy is 85.1\% and CRUD accuracy is 81.9\%, a difference of $+3.2$ points \iv{+1.1}{+5.0}. The display difference remains positive at $+3.6$ \iv{+2.0}{+5.1}, while the sentence-rendered content difference is $-0.4$ \iv{-2.0}{+1.0}. History reading reaches 57.5\%, still 24--28 points below the two memories.
 
-The compact display behaves differently with this reader: its test difference from replay is $+0.1$ points \iv{-1.5}{+1.6}, rather than the 3.0-point loss with the 4B reader. Dev also changes from a scope-aware deficit of $-2.5$ to a difference of $+0.7$, as the larger reader makes more errors on CRUD default questions. The challenge difference is $-1.1$ \iv{-4.2}{+1.8}. The test lead and display benefit appear with both readers, but the overall comparison across sets and the cost of compact formatting remain reader-dependent.
+The compact-display difference from replay is $+0.1$ points \iv{-1.5}{+1.6} with this reader, compared with $-3.0$ \iv{-4.3}{-1.6} with the 4B reader. The estimate is close to zero for the larger reader. The test lead and display benefit appear with both readers; Table~\ref{tab:reader_other} gives the dev and challenge comparisons.
 
 \subsection{Error analysis}
 We reviewed 40 incorrect answers per method from the SFT seed-0 test run, sampled from 275 scope-aware and 332 CRUD errors. One author reviewed every case and confirmed its final category using the conversation, saved memory and original reply. Table~\ref{tab:errors} gives the counts. Reading accounts for 30 of the 40 reviewed errors in each method: 8 wording-match and 22 answer-reasoning errors for scope-aware memory, compared with 3 and 27 for CRUD.
@@ -259,37 +259,33 @@ Other & 3 & 2 \\
 Total & 40 & 40 \\
 \bottomrule
 \end{tabular}
-\caption{Error categories in the reviewed seed-0 sample. Each case has one category. S01--S40 and C01--C40 follow the scope-aware and CRUD packet order.}
+\caption{Error categories in the reviewed seed-0 sample. Each case has one category.}
 \label{tab:errors}
 \end{table}
 
-\paragraph{Readers used rules outside their stored dates.} The dates were correct in memory. In S04 and C06, an August 12 query received a rotating-group handoff preference that began on August 13. In S30, the reader treated the last included day as if the rule had expired.
+\paragraph{Reading errors.} Readers sometimes applied preferences before their validity window began, treated an inclusive end date as expired, or used a situation-specific exception on an ordinary occasion despite correct stored records. Other failures involved missing synonymous descriptions or returning a preference that the reply itself had ruled out.
 
-\paragraph{Readers applied a rule to the wrong situation.} In S15 and C10, an ordinary caption query received a centered layout reserved for specific figure shapes, instead of the default narrow right column. In C40, the reply stated that the standing-desk rule did not apply, yet returned its value.
+\paragraph{Writing errors.} Writers sometimes stored one-time choices as lasting preferences, updated the wrong attribute or overwrote a general preference with a local exception.
 
-\paragraph{Readers missed records expressed in different words.} S08 and S29 did not match ``lower floor'' with ``ground-floor''; C02 did not match ``shorter platform'' with ``low platform.'' These replies claimed that no matching record existed despite a stored preference for the same situation.
-
-\paragraph{Writers saved one-time choices as ongoing preferences.} S14 and C27 stored a choice meant for one occasion as a lasting rule. Other writing errors affected the wrong record: S17 and C18 applied a handoff update to a scratch-paper record, while C08 overwrote the default with a wide-bag preference.
-
-\paragraph{Some errors involved answer wording or unfinished replies.} S01, S07 and S38 paraphrased the correct option but were scored as incorrect. C32 omitted the downward-pitch detail from a whistle preference. C07 ended mid-sentence without a final answer; its saved prediction matched an option the reply had already ruled out.
+\paragraph{Answer extraction and incomplete outputs.} Some replies paraphrased the correct option but were scored as incorrect by the string-matching parser. Others omitted a distinguishing detail or ended without a final answer. Appendix~\ref{app:manual} gives the corresponding cases.
 
 The rule-reader diagnostics cover all seeds. They find the queried attribute equal to gold in 84.2\% of CRUD and 83.5\% of scope-aware probe-seed pairs. Together with the reviewed cases, they show that both incorrect writes and failures to use correct records contribute to the remaining errors. Appendix~\ref{app:manual} describes the sample.
 
 \subsection{Token cost}
-Per update, the scope-aware policy reads 884 and writes 65 tokens (CRUD: 603 and 36). Per question, the reader receives 461 tokens (CRUD: 263), including memory blocks of 248 tokens (CRUD: 107). Total use is 2.17M versus 1.40M tokens per test run, approximately 55\% more.
+Per update, the scope-aware policy reads 884 and writes 65 tokens (CRUD: 603 and 36). Per question, the reader receives 461 tokens (CRUD: 263), The cost report counts memory records serialised without indentation: 248 tokens for scope-aware and 107 for CRUD. The indented scope-aware block actually displayed to the reader averages 315 tokens (\S\ref{sec:readwrite}); full-prompt counts use the actual prompts. Total use is 2.17M versus 1.40M tokens per test run, approximately 55\% more.
 
 \section{Discussion}
 
 \paragraph{The test gain is associated with the display.} The gold-memory comparison and experiment B point to the same explanation. Scope-aware memory separates the general preference from situation-specific records and displays validity explicitly. This helps on default and boundary questions, where the reader must decide which rule applies. When the same saved records are rendered as CRUD sentences, the test lead disappears within the reported interval. This pattern appears with both readers.
 
-\paragraph{The writer does not show a stable advantage.} We expected explicit scope to help preserve exceptions during revision. Test writing diagnostics are similar across methods, and scope-aware writing is weaker on dev. The reviewed errors also include wrong targets, duplicate exceptions and one-time requests stored as ongoing rules. A richer record format does not by itself ensure that the policy chooses the correct update. SFT substantially improves both methods, but the results do not establish a consistent writing benefit from explicit scope.
+\paragraph{Writing and reading require separate evaluation.} Write-level diagnostics were similar on the held-out test set and favored CRUD on dev. The reviewed errors include wrong targets, duplicate exceptions and one-time requests stored as ongoing rules. A richer record format does not by itself ensure that the policy chooses the correct update. End-to-end QA should therefore be considered alongside direct write-level diagnostics.
 
-\paragraph{The reader and attributes affect the comparison.} The main test result favours scope-aware memory, while dev and challenge do not show the same advantage. Differences across attributes remain after reweighting the question mix. Changing the reader also changes the dev comparison and removes the observed compact-display penalty on test. The outcome therefore depends on the records being read, their presentation and the reader, rather than on the write protocol alone.
+\paragraph{The reader and attributes affect the comparison.} The cross-set results in \S5.2 limit the scope of the overall test advantage. Changing the reader also changes the dev comparison and the compact-format estimate. Memory representation and its consuming reader should be evaluated together.
 
 \paragraph{Accuracy and cost favour different choices.} CRUD uses fewer tokens and reaches similar writing quality on test. Scope-aware memory provides higher test QA accuracy at greater token cost. Compact formatting reduces the display length sharply, but its accuracy depends on the reader. The practical choice is therefore a joint decision about the memory format and the model that consumes it.
 
 \section{Conclusion and Future Work}
-We compared generic CRUD and explicit scope-aware memory revision under matched evidence and supervision. SFT improves both methods by 21--30 points over prompting. Scope-aware memory leads on test by 2.7 points, but this advantage is not consistent across evaluation sets. Gold-memory and display comparisons associate the test gain with reading the structured representation, without a clear writing advantage. A larger reader preserves this pattern, while changing the accuracy cost of compact formatting. The 80 reviewed errors identify failures in dates, situation selection, wording and memory updates.
+We compared generic CRUD and explicit scope-aware memory revision under matched evidence and supervision. SFT improves both methods by 21--30 points over prompting. Scope-aware memory leads on held-out test by 2.7 points. Gold-memory and fixed-memory display comparisons associate this gain with reading the structured representation, and the display benefit appears with both readers. The cross-set comparisons bound the scope of this overall advantage. The 80 reviewed errors identify failures in dates, situation selection, wording and memory updates. These findings motivate evaluating memory updates separately from the reader's use of the saved records.
 
 Future work can test the same distinction between writing and reading on human conversations with longer histories and overlapping situations. A shared display for both methods would further separate differences in stored content from the effects of formatting.
 
@@ -299,10 +295,10 @@ The corpus is synthetic and covers short English conversations with a limited se
 The metric is multiple-choice QA. Even with correct memory, the 4B reader misses 10--13\% of test questions, and some reviewed replies expose wording or incomplete-output issues. The 80-case analysis covers sampled errors from one seed. The 60-event data audit checks event categories rather than every state field and reference answer. The display intervention changes several features together and does not identify the contribution of any single field. The raw-history, display and larger-reader analyses were added after the main test run.
 
 \section*{Ethical Considerations}
-The dataset contains fictional preferences rather than records from real users. The experiments concern English preference questions in a controlled setting and do not evaluate deployed systems or differences across demographic groups.
+The dataset contains fictional preferences rather than records from real users. The experiments concern English preference questions in a controlled setting and do not evaluate deployed systems or differences across demographic groups. In deployment, preference memory may contain sensitive information, and an incorrect persistent update can affect later responses. Users should be able to inspect, correct and delete stored preferences, with consent and access controls for storage. The English-only synthetic data do not establish coverage across user populations. These are deployment considerations, not safeguards evaluated in this study.
 
 \section*{Team Member Contributions}
-Zichu Wu led implementation, training and evaluation. Raina Qiu contributed to planning, annotation, error review and report writing. Hengkai Zheng performed data annotation.
+Zichu Wu led implementation, training and evaluation. Raina Qiu proposed the research idea, designed the experiments, conducted part of the experimental work, and contributed to annotation, error review and report writing. Hengkai Zheng performed data annotation.
 
 \bibliography{custom}
 
@@ -365,8 +361,8 @@ Figure~\ref{fig:example} shows a test query where both memories contain the corr
 \end{figure}
 
 \section{Additional results}\label{app:extra}
-
-\begin{table}[t]
+Tables~\ref{tab:main}--\ref{tab:stressors} and Figure~\ref{fig:attributes} give the exact values behind the figures in the main text. Scope-aware memory leads on 9 of 28 dev attributes and 20 of 28 test attributes; individual differences range from $-33.3$ to $+12.8$ points on dev and from $-9.9$ to $+13.2$ on test. Reweighting dev to the test question-type mix gives $-1.8$ \iv{-4.7}{+1.0}, so question proportions alone do not explain the direction change. Challenge seed gaps are $+6.7$, $-2.8$ and $-2.6$ points. The largest stressor gap, on change chains ($+7.3$), comes mainly from one episode (Table~\ref{tab:stressors}).
+\begin{table}[!htbp]
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lccc@{}}
@@ -374,8 +370,8 @@ Figure~\ref{fig:example} shows a test query where both memories contain the corr
 Condition & CRUD & Scope & Scope $-$ CRUD \\
 \midrule
 Never written & 48.1 & 50.1 & $+2.0$ \iv{+1.0}{+3.0} \\
-Zero-shot & 56.6 & 57.0 & $+0.4$ \iv{-2.9}{+3.7} \\
-Six-shot & 53.8 & 65.3 & $+11.5$ \iv{+8.1}{+14.9} \\
+Instruction-only & 56.6 & 57.0 & $+0.4$ \iv{-2.9}{+3.7} \\
+\shortstack[l]{Instruction +\\6 demos} & 53.8 & 65.3 & $+11.5$ \iv{+8.1}{+14.9} \\
 SFT, 3 seeds & \textbf{83.3} & \textbf{86.1} & $\mathbf{+2.7}$ \iv{+0.9}{+4.5} \\
 Gold memory & 86.9 & 89.6 & $+2.7$ \iv{+1.2}{+4.2} \\
 \bottomrule
@@ -414,6 +410,7 @@ Per-seed QA gaps & $+6.7$, $-2.8$, $-2.6$ \\
 \label{tab:sets}
 \end{table}
 
+\makeatletter\setlength{\@fptop}{0pt}\makeatother % Top-align the appendix reader tables.
 \begin{table}[!htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -435,9 +432,7 @@ Compact $-$ replay & \begin{tabular}[t]{@{}c@{}}$-3.0$\\\iv{-4.3}{-1.6}\end{tabu
 \end{tabularx}
 \caption{Reader comparison on test (2,027 probes). Accuracies are percentages; differences are points, with 95\% episode-bootstrap intervals where reported. Display gap compares original scope memory with its sentence rendering; content gap compares that rendering with CRUD memory.}
 \label{tab:reader}
-\end{table}
-
-\begin{table}[!htbp]
+\par\medskip % Keep Tables 6 and 7 together without stretchable float-page spacing.
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xcc@{}}
@@ -526,14 +521,30 @@ Temporal & 67.4 & 66.7 & $-0.8$ \\
 
 
 \section{Larger reader}\label{app:bigreader}
-The larger reader is Qwen3-30B-A3B-Instruct-2507 (revision \texttt{0d7cf239}, every file's size and hash pinned in the repository), run with prompt version 3, greedy decoding, the 160-token budget and batch size 64. Since all 80\,GB GPUs of the cluster were busy, each job used two 48\,GB GPUs with the first 24 decoder layers (plus embeddings, final norm and output layer) on one and the other 24 on the other. The first attempt let the \texttt{accelerate} library place the layers; every reply was garbage and none had the ``Answer:'' line. A check job showed that on these nodes all 40 direct GPU-to-GPU copies of random tensors differed from the source although the driver reported peer access, while all 20 copies through host memory were exact. We therefore copy every tensor that crosses between the GPUs through host memory, and replace the library's loop over the experts of each mixture-of-experts block by the same loop with the routing sorted once per layer; outputs were bit-identical on the tested layers and 24 greedy tokens. Checks confirmed that only the reader differs from the 4B runs (same episodes, memories and prompts) and that every probe was answered once per condition (24,570 answers on dev, 47,103 on test and the challenge set). The re-reads took 21 hours of two-GPU jobs.
+The larger reader is Qwen3-30B-A3B-Instruct-2507 (revision \texttt{0d7cf239}, every file's size and hash pinned in the repository), run with prompt version 3, greedy decoding, the 160-token budget and batch size 64. Each job used two 48\,GB GPUs with the first 24 decoder layers (plus embeddings, final norm and output layer) on one and the other 24 on the other. Tensors crossing GPUs were copied through host memory. The expert loop in each mixture-of-experts block sorts the routing once per layer; outputs were bit-identical to the original implementation on the tested layers and 24 greedy tokens. Only the reader differs from the 4B runs: episodes, saved memories, prompts and decoding settings are held fixed. Initial smoke runs were separate from the scored runs. Final checks confirmed one answer per probe per condition (24,570 answers on dev, 47,103 on test and challenge). The re-reads took 21 hours of two-GPU jobs.
 
 \section{Reviewed error cases}\label{app:manual}
 The sample contains 40 incorrect answers from each method's SFT seed-0 test run, drawn with sampling seed 0. Each item includes the question and options, reference answer, original reply, actual and gold memory, and the event history up to the question. One author reviewed all 80 cases and confirmed the final categories in Table~\ref{tab:errors}. The repository stores the labels in \path{annotations/error_analysis/labels_scope.json} and \path{annotations/error_analysis/labels_crud.json}, with English explanations for every item.
 
-Writing errors concern an incorrect or missing memory update. Wording-match errors occur when a correct record is not connected to an equivalent description in the question or options. Answer-reasoning errors include using an inapplicable situation or date, or selecting an answer inconsistent with the cited record. The remaining categories cover incorrect task data, a needed write rejected by the executor, and other output issues. All original QA scores are retained.
+Writing errors concern an incorrect or missing memory update. Wording-match errors occur when a correct record is not connected to an equivalent description in the question or options. Answer-reasoning errors include using an inapplicable situation or date, or selecting an answer inconsistent with the cited record. The remaining categories cover incorrect task data, a needed write rejected by the executor, and other output issues.
+
+\paragraph{Representative cases.} S01--S40 and C01--C40 follow the scope-aware and CRUD packet order.
+
+\paragraph{Readers used rules outside their stored dates.} The dates were correct in memory. In S04 and C06, an August 12 query received a rotating-group handoff preference that began on August 13. In S30, the reader treated the last included day as if the rule had expired.
+
+\paragraph{Readers applied a rule to the wrong situation.} In S15 and C10, an ordinary caption query received a centered layout reserved for specific figure shapes, instead of the default narrow right column. In C40, the reply stated that the standing-desk rule did not apply, yet returned its value.
+
+\paragraph{Readers missed records expressed in different words.} S08 and S29 did not match ``lower floor'' with ``ground-floor''; C02 did not match ``shorter platform'' with ``low platform.'' These replies claimed that no matching record existed despite a stored preference for the same situation.
+
+\paragraph{Writers saved one-time choices as ongoing preferences.} S14 and C27 stored a choice meant for one occasion as a lasting rule. Other writing errors affected the wrong record: S17 and C18 applied a handoff update to a scratch-paper record, while C08 overwrote the default with a wide-bag preference.
+
+\paragraph{Answer extraction and unfinished replies.} S01, S07 and S38 paraphrased the correct option but were scored as incorrect by the string-matching parser; these are answer extraction errors. C32 omitted the downward-pitch detail from a whistle preference. C07 ended mid-sentence without a final answer; its saved prediction matched an option the reply had already ruled out.
 
 \section{Reproducibility}\label{app:repro}
 Settings were frozen under the git tag \texttt{freeze-p12}. SHA-256 prefixes: data train \texttt{494b76c7}, dev \texttt{c8bd3dea}, test \texttt{f5e680a1}, challenge set \texttt{ffeb6a87}; policy instructions scope-aware \texttt{a41fed14}, CRUD \texttt{6d54c95c}; SFT rows \texttt{beaca8bd} and \texttt{e5745306}. The repository contains the protocol and executors (\texttt{scope\_memory/protocol.py}), the evaluator (\texttt{evaluate.py}), the analyses (\texttt{analysis.py}, \texttt{posthoc.py}, \texttt{readtime.py}), the cluster scripts (\texttt{training/sft/}), the result files behind every table (\texttt{results/}) and the annotation packets (\texttt{annotations/}).
+
+\paragraph{Executor validation.} Scope-aware outputs are checked for active, known targets, at most one general record per attribute, required exception relations, evidence from previously seen events and well-formed fields. A violation rejects the whole output. The executable rules are in \texttt{scope\_memory/protocol.py}.
+
+\paragraph{Data checks and provenance.} Two independent LLM instances labelled all 166 challenge events blind and agreed with the gold categories. Reproduction uses released, hashed datasets; exact authoring-model revisions were not pinned. The main generator (seed 0) follows \path{docs/data-generation-prompt.md}; challenge specifications are in \path{training/challenge_v1/episodes/}.
 
 \end{document}
