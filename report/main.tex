@@ -29,10 +29,13 @@
 \title{Learning Scope-Aware Memory Revision for Evolving User Preferences\\[-0.2em]{\normalsize Group 40}}
 
 \author{Zichu Wu \\ Carnegie Mellon University \\
+  {\small Andrew ID: \texttt{zichuwu}} \\
   \texttt{\small zichuwu@andrew.cmu.edu} \And
   Raina Qiu \\ Carnegie Mellon University \\
+  {\small Andrew ID: \texttt{yuluq}} \\
   \texttt{\small yuluq@andrew.cmu.edu} \And
   Hengkai Zheng \\ Carnegie Mellon University \\
+  {\small Andrew ID: \texttt{hengkaiz}} \\
   \texttt{\small hengkaiz@andrew.cmu.edu}}
 
 \begin{document}
@@ -298,7 +301,11 @@ The metric is multiple-choice QA. Even with correct memory, the 4B reader misses
 The dataset contains fictional preferences rather than records from real users. The experiments concern English preference questions in a controlled setting and do not evaluate deployed systems or differences across demographic groups. In deployment, preference memory may contain sensitive information, and an incorrect persistent update can affect later responses. Users should be able to inspect, correct and delete stored preferences, with consent and access controls for storage. The English-only synthetic data do not establish coverage across user populations. These are deployment considerations, not safeguards evaluated in this study.
 
 \section*{Team Member Contributions}
-Zichu Wu led implementation, training and evaluation. Raina Qiu proposed the research idea, designed the experiments, conducted part of the experimental work, and contributed to annotation, error review and report writing. Hengkai Zheng performed data annotation.
+\paragraph{Zichu Wu} led the implementation, generated the synthetic dataset, and conducted model training and evaluation. He wrote the experimental sections of the report and resolved inconsistencies in the data annotations.
+
+\paragraph{Raina Qiu} proposed the research idea, designed the experiments, and conducted part of the experimental work. She also performed data annotation, error analysis and error review, and wrote most of the report.
+
+\paragraph{Hengkai Zheng} performed data annotation and edited the report for language and clarity.
 
 \bibliography{custom}
 
